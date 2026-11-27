@@ -1,8 +1,0 @@
-[gd_scene format=3 uid="uid://ddlsv556ohhmk"]
-
-[ext_resource type="PackedScene" uid="uid://bmyk3ccrdnlg2" path="res://scene/item_1.tscn" id="1_a656s"]
-
-[node name="Item" type="Node2D" unique_id=2026467436]
-
-[node name="Item_1" parent="." unique_id=402625060 instance=ExtResource("1_a656s")]
-position = Vector2(-378, -194)
