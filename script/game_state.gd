@@ -12,6 +12,7 @@ var items: Dictionary = {}
 var flags: Dictionary = {}
 var score: int = 0
 var next_spawn: String = ""   # titik muncul pemain di ruangan berikutnya
+var riwayat: Array[String] = []   # jejak pilihan di scene cerita bercabang
 
 func collect_item(id: String, value: int = 0) -> void:
 	if items.has(id):
@@ -42,9 +43,36 @@ func reset() -> void:
 	flags.clear()
 	score = 0
 	next_spawn = ""
+	riwayat.clear()
 
 func add_score_once(id: String, value: int) -> void:
 	if get_flag(id):
 		return
 	set_flag(id)
 	score += value
+
+# Dipakai story_scene.gd untuk mencatat pilihan player
+func catat_pilihan(dari_scene: String, pilihan: String) -> void:
+	riwayat.append("%s -> %s" % [dari_scene.get_file(), pilihan])
+
+
+# --- Save / Load ---
+# Kalau nanti menambah variabel baru yang harus tersimpan,
+# tambahkan di dua fungsi ini saja.
+func serialize() -> Dictionary:
+	return {
+		"spawn": next_spawn,
+		"items": items.duplicate(true),
+		"flags": flags.duplicate(true),
+		"score": score,
+		"riwayat": riwayat.duplicate(),
+	}
+
+func deserialize(data: Dictionary) -> void:
+	reset()
+	items = data.get("items", {}).duplicate(true)
+	flags = data.get("flags", {}).duplicate(true)
+	score = int(data.get("score", 0))   # JSON menyimpan angka sebagai float
+	next_spawn = str(data.get("spawn", ""))
+	for r in data.get("riwayat", []):
+		riwayat.append(str(r))

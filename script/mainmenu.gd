@@ -1,7 +1,6 @@
 extends Control
 
 # Pilih scene langsung di Inspector (klik node root menu, lihat bagian Script Variables).
-# Tidak perlu mengetik path, tinggal klik ikon folder.
 @export_file("*.tscn") var game_scene: String = ""       # ruangan pertama saat New Game
 @export_file("*.tscn") var credit_scene: String = ""     # opsional
 @export_file("*.tscn") var settings_scene: String = ""   # opsional
@@ -9,6 +8,10 @@ extends Control
 @onready var popup: CanvasLayer = %startpopup
 @onready var continue_button: Button = %continue
 @onready var newgame_button: Button = %newgame
+
+# Tombol "load" bersifat opsional: kalau belum ditambahkan di scene, script tetap jalan.
+@onready var load_button: Button = get_node_or_null("%load")
+
 
 func _ready() -> void:
 	popup.visible = false
@@ -22,7 +25,12 @@ func _ready() -> void:
 	newgame_button.pressed.connect(_on_newgame_pressed)
 	%back.pressed.connect(_close_popup)
 
+	if load_button:
+		load_button.pressed.connect(_open_load_menu)
+		load_button.disabled = not SaveManager.has_save()
+
 	%start.grab_focus()
+
 
 # --- Menu utama ---
 func _on_start_pressed() -> void:
@@ -35,41 +43,68 @@ func _on_start_pressed() -> void:
 	popup.visible = true
 	continue_button.grab_focus()
 
+
 func _on_settings_pressed() -> void:
 	_go_to(settings_scene, "settings_scene")
+
 
 func _on_credit_pressed() -> void:
 	_go_to(credit_scene, "credit_scene")
 
+
 func _on_exit_pressed() -> void:
 	get_tree().quit()
 
+
+# --- Menu Load (pilih slot) ---
+func _open_load_menu() -> void:
+	var menu := LoadMenuUI.new()
+	menu.slot_selected.connect(_on_slot_selected)
+	menu.closed.connect(func(): if load_button: load_button.grab_focus())
+	add_child(menu)
+
+
+func _on_slot_selected(slot: int) -> void:
+	if not SaveManager.load_game(slot):
+		push_error("mainmenu: gagal membaca save slot %d" % slot)
+		return
+	_go_to_saved_room()
+
+
 # --- Popup Continue / New Game ---
 func _on_continue_pressed() -> void:
-	if not SaveManager.load_game():
+	# Continue = save yang paling baru disimpan
+	if not SaveManager.load_game(SaveManager.get_latest_slot()):
 		# Save gagal dibaca: mulai dari awal saja
 		_start_new_game()
 		return
+	_go_to_saved_room()
 
-	var room: String = SaveManager.get_saved_room()
-	if room.is_empty() or not ResourceLoader.exists(room):
-		room = game_scene   # cadangan kalau ruangan tersimpan tidak ditemukan
-	_go_to(room, "game_scene")
 
 func _on_newgame_pressed() -> void:
 	_start_new_game()
+
 
 func _close_popup() -> void:
 	popup.visible = false
 	%start.grab_focus()
 
+
 # --- Fungsi bantu ---
+func _go_to_saved_room() -> void:
+	var room: String = SaveManager.get_saved_room()
+	if room.is_empty() or not ResourceLoader.exists(room):
+		room = game_scene   # cadangan kalau ruangan tersimpan tidak ditemukan
+	_go_to(room, "game_scene")
+
+
 func _start_new_game() -> void:
 	if game_scene.is_empty():
 		push_error("mainmenu: 'game_scene' belum diisi di Inspector!")
 		return
 	SaveManager.new_game(game_scene)
 	_go_to(game_scene, "game_scene")
+
 
 # Pindah scene dengan pengecekan supaya tidak error kalau kosong/salah
 func _go_to(path: String, label: String) -> void:
@@ -80,6 +115,7 @@ func _go_to(path: String, label: String) -> void:
 		push_error("mainmenu: file scene tidak ditemukan: " + path)
 		return
 	get_tree().change_scene_to_file(path)
+
 
 # Esc menutup popup
 func _unhandled_input(event: InputEvent) -> void:
