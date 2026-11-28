@@ -91,6 +91,8 @@ animations = [{
 size = Vector2(39, 59)
 
 [node name="player" type="CharacterBody2D" unique_id=506976123]
+z_index = 2
+collision_mask = 4
 script = ExtResource("1_xo3ru")
 metadata/_edit_group_ = true
 

@@ -31,12 +31,16 @@ directories/dch_directory={
 }
 directories/dtl_directory={
 "Baru": "res://dialog/Baru.dtl",
-"example1": "res://dialog/example1.dtl"
+"example1": "res://dialog/example1.dtl",
+"timeline2": "res://dialog/timeline2.dtl"
 }
-layout/style_directory={}
+layout/style_directory={
+"": "res://assets/dialog_style/custom_style_dialog.tres",
+"custom_style_dialog": "res://assets/dialog_style/custom_style_dialog.tres"
+}
 glossary/default_case_sensitive=true
-layout/style_list=[]
-layout/default_style="Default"
+layout/style_list=["res://assets/dialog_style/custom_style_dialog.tres"]
+layout/default_style="res://assets/dialog_style/custom_style_dialog.tres"
 variables={}
 text/letter_speed=0.01
 text/initial_text_reveal_skippable=true
@@ -75,6 +79,7 @@ audio/channel_defaults={
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -153,6 +158,15 @@ lompat={
 [internationalization]
 
 locale/translations_pot_files=PackedStringArray("res://example.dialogue")
+
+[layer_names]
+
+2d_render/layer_1="player"
+2d_render/layer_2="npc"
+2d_render/layer_3="ground"
+2d_physics/layer_1="player"
+2d_physics/layer_2="npc"
+2d_physics/layer_3="ground"
 
 [physics]
 
