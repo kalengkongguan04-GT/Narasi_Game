@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://0hufwjr5yiwa"]
 
-[ext_resource type="Script" uid="uid://dqhnvxe6pq86" path="res://script/mainmenu.gd" id="1_cwr5t"]
+[ext_resource type="Script" uid="uid://dqhnvxe6pq86" path="res://script/Mainmenu.gd" id="1_cwr5t"]
 
 [node name="mainmenu" type="Control" unique_id=1666083025]
 layout_mode = 3
@@ -64,10 +64,10 @@ text = "EXIT"
 [node name="Credit" type="Button" parent="." unique_id=689124311]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 1039.0
-offset_top = 489.0
-offset_right = 1154.0
-offset_bottom = 527.0
+offset_left = 1787.0
+offset_top = 1015.0
+offset_right = 1902.0
+offset_bottom = 1053.0
 text = "CREDIT"
 
 [node name="startpopup" type="CanvasLayer" parent="." unique_id=2044168424]
