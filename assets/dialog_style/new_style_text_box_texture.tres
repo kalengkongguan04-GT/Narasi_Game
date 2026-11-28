@@ -3,6 +3,6 @@
 [ext_resource type="Texture2D" uid="uid://dkvuefvkm58lp" path="res://assets/dialog_style/TEXTBOX.png" id="1_dh53g"]
 
 [resource]
-content_margin_left = 40.0
-content_margin_top = 30.0
+content_margin_left = 70.0
+content_margin_top = 40.0
 texture = ExtResource("1_dh53g")

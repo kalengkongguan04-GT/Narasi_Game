@@ -40,10 +40,10 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
-size = Vector2(20, 30.000004)
+size = Vector2(28.5, 45)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(70, 19)
+size = Vector2(110, 19)
 
 [node name="NPC" type="CharacterBody2D" unique_id=1777808064]
 collision_layer = 2
@@ -53,12 +53,12 @@ script = ExtResource("1_ab2no")
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=876619830]
 modulate = Color(0, 0, 0, 1)
 texture_filter = 1
-scale = Vector2(2, 2)
+scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_xrivr")
 animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=342179397]
-position = Vector2(0, 2.3333354)
+position = Vector2(1.5, 2.9999995)
 scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_13qdw")
 

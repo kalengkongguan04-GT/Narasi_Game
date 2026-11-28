@@ -88,7 +88,7 @@ animations = [{
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_r81o7"]
-size = Vector2(39, 59)
+size = Vector2(52, 90)
 
 [node name="player" type="CharacterBody2D" unique_id=506976123]
 z_index = 2
@@ -98,10 +98,10 @@ metadata/_edit_group_ = true
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1391134308]
 texture_filter = 1
-scale = Vector2(2, 2)
+scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_so4ws")
 animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2106993465]
-position = Vector2(0.5, 2.5)
+position = Vector2(0, 3)
 shape = SubResource("RectangleShape2D_r81o7")
