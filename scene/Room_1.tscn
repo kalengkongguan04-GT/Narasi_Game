@@ -1,21 +1,74 @@
 [gd_scene format=3 uid="uid://bu70e17sovlvu"]
 
+[ext_resource type="Script" uid="uid://bddfaqbksf4e2" path="res://script/item.gd" id="1_gpifu"]
 [ext_resource type="Texture2D" uid="uid://co1n3sdp7chwl" path="res://icon.svg" id="1_gycaw"]
-[ext_resource type="Script" uid="uid://v4auss35lncw" path="res://script/Level.gd" id="3_ydvtk"]
+[ext_resource type="PackedScene" uid="uid://bfc4eq4gw3xpw" path="res://scene/npc.tscn" id="3_ydvtk"]
 [ext_resource type="PackedScene" uid="uid://1j34ppc8w0fw" path="res://scene/player.tscn" id="4_gpifu"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(56, 11)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4wspe"]
 size = Vector2(129.17775, 129.63116)
 
 [node name="Room1" type="Node2D" unique_id=1144989221]
-script = ExtResource("3_ydvtk")
+
+[node name="item" type="StaticBody2D" parent="." unique_id=1988599792]
+z_index = 3
+script = ExtResource("1_gpifu")
+
+[node name="Sprite2D" type="Sprite2D" parent="item" unique_id=1647394574]
+position = Vector2(687, 343)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_gycaw")
+
+[node name="Label" type="Label" parent="item" unique_id=14246288]
+texture_filter = 1
+offset_left = 678.0
+offset_top = 302.0
+offset_right = 698.0
+offset_bottom = 325.0
+text = "[E]"
+
+[node name="Area2D" type="Area2D" parent="item" unique_id=789710208]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="item/Area2D" unique_id=832742803]
+position = Vector2(687, 341)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="item2" type="StaticBody2D" parent="." unique_id=190753377]
+z_index = 3
+script = ExtResource("1_gpifu")
+
+[node name="Sprite2D" type="Sprite2D" parent="item2" unique_id=1022598974]
+position = Vector2(894, 343)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_gycaw")
+
+[node name="Label" type="Label" parent="item2" unique_id=1194131934]
+texture_filter = 1
+offset_left = 885.0
+offset_top = 302.0
+offset_right = 905.0
+offset_bottom = 325.0
+text = "[E]"
+
+[node name="Area2D" type="Area2D" parent="item2" unique_id=1546114086]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="item2/Area2D" unique_id=1511102172]
+position = Vector2(893, 341)
+shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=422966546]
-position = Vector2(574, 612)
+position = Vector2(566, 377)
 scale = Vector2(9.142445, 0.25456858)
+collision_layer = 4
+collision_mask = 3
 metadata/_edit_group_ = true
 
 [node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=35657316]
+position = Vector2(0, 11.210327)
+scale = Vector2(1, 1.1751617)
 texture = ExtResource("1_gycaw")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=339728602]
@@ -24,4 +77,12 @@ scale = Vector2(0.9999994, 0.99999934)
 shape = SubResource("RectangleShape2D_4wspe")
 
 [node name="player" parent="." unique_id=506976123 instance=ExtResource("4_gpifu")]
-position = Vector2(156, 557)
+position = Vector2(161, 327)
+
+[node name="NPC" parent="." unique_id=1777808064 instance=ExtResource("3_ydvtk")]
+position = Vector2(421, 325)
+
+[connection signal="body_entered" from="item/Area2D" to="item" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="item/Area2D" to="item" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="item2/Area2D" to="item2" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="item2/Area2D" to="item2" method="_on_area_2d_body_exited"]

@@ -1,7 +1,80 @@
 [gd_scene format=3 uid="uid://bfc4eq4gw3xpw"]
 
 [ext_resource type="Script" uid="uid://dgipi5vektr0i" path="res://script/npc.gd" id="1_ab2no"]
+[ext_resource type="Texture2D" uid="uid://dddsyg718o41s" path="res://player/Idle-Sheet.png" id="2_54ctn"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ab2no"]
+atlas = ExtResource("2_54ctn")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8oust"]
+atlas = ExtResource("2_54ctn")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pesj1"]
+atlas = ExtResource("2_54ctn")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_06vv4"]
+atlas = ExtResource("2_54ctn")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_xrivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ab2no")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8oust")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pesj1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_06vv4")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 4.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
+size = Vector2(20, 30.000004)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(70, 19)
 
 [node name="NPC" type="CharacterBody2D" unique_id=1777808064]
-scale = Vector2(3, 3)
+collision_layer = 2
+collision_mask = 4
 script = ExtResource("1_ab2no")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=876619830]
+modulate = Color(0, 0, 0, 1)
+texture_filter = 1
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_xrivr")
+animation = &"idle"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=342179397]
+position = Vector2(0, 2.3333354)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_13qdw")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1846691356]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=858220398]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="Label" type="Label" parent="." unique_id=1923858624]
+texture_filter = 1
+offset_left = -11.0
+offset_top = -54.0
+offset_right = 9.0
+offset_bottom = -31.0
+text = "[E]"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]
