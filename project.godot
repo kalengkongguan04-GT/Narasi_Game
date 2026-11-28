@@ -20,6 +20,8 @@ config/icon="res://icon.svg"
 GameState="*uid://yxqwaanq61nv"
 SaveManager="*uid://br40cvejw3851"
 Dialogic="*uid://ds2q0uclmolvu"
+AudioSettings="*uid://dhyu3nk2edlfm"
+PauseMenu="*uid://chxv17hblx5t4"
 
 [dialogic]
 
@@ -71,6 +73,8 @@ audio/channel_defaults={
 
 [display]
 
+window/size/viewport_width=1920
+window/size/viewport_height=1080
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -156,4 +160,5 @@ locale/translations_pot_files=PackedStringArray("res://example.dialogue")
 
 [rendering]
 
+textures/canvas_textures/default_texture_filter=0
 rendering_device/driver.windows="d3d12"

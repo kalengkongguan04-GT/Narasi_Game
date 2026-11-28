@@ -45,7 +45,9 @@ func _on_start_pressed() -> void:
 
 
 func _on_settings_pressed() -> void:
-	_go_to(settings_scene, "settings_scene")
+	var menu := SettingsMenuUI.new()
+	menu.closed.connect(func(): %settings.grab_focus())
+	add_child(menu)
 
 
 func _on_credit_pressed() -> void:
