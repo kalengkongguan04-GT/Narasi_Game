@@ -15,9 +15,9 @@ const BG_PATH := "res://Asset/UI UX/Setting/BG.png"
 const DESIGN_SIZE := Vector2(1920, 1080)
 
 # Semua posisi di bawah adalah titik TENGAH elemen pada kanvas 1920x1080.
-const MUSIC_SLIDER_CENTER := Vector2(960, 367)
-const SFX_SLIDER_CENTER := Vector2(960, 670)
-const SLIDER_SIZE := Vector2(670, 18)
+const MUSIC_SLIDER_CENTER := Vector2(960, 350)
+const SFX_SLIDER_CENTER := Vector2(960, 630)
+const SLIDER_SIZE := Vector2(670, 32)
 
 const BACK_CENTER := Vector2(960, 832)
 const BACK_SIZE := Vector2(210, 90)
@@ -28,6 +28,7 @@ const LABEL_ABOVE := 70
 
 # Ukuran gagang slider (belah ketupat) dalam piksel
 const GRABBER_SIZE := 42
+
 
 var _first_slider: HSlider
 
