@@ -1,0 +1,6 @@
+[gd_resource type="StyleBoxTexture" format=3 uid="uid://ddq8yjhn2txm5"]
+
+[ext_resource type="Texture2D" uid="uid://c1itc8rnfj1f5" path="res://assets/dialog_style/IDLE_choice_box.png" id="1_sajp2"]
+
+[resource]
+texture = ExtResource("1_sajp2")

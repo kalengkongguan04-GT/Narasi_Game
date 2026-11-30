@@ -17,7 +17,7 @@ func _ready():
 func _physics_process(delta):
 	
 	if player_masukBos and  Input.is_action_just_pressed("interact"):
-		Dialogic.start("example1")
+		Dialogic.start("timeline2")
 		
 	if not is_on_floor():
 		velocity += get_gravity() * delta

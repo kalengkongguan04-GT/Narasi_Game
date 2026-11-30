@@ -59,6 +59,23 @@ scene = ExtResource("7_uo1b6")
 [sub_resource type="Resource" id="Resource_k1u2o"]
 script = ExtResource("2_8wb7u")
 scene = ExtResource("8_m6ifg")
+overrides = {
+"boxes_min_size": "Vector2(700, 80)",
+"boxes_offset": "Vector2(0, -150)",
+"boxes_stylebox_focused": "\"res://assets/dialog_style/custom_choice_panel_hovered.tres\"",
+"boxes_stylebox_hovered": "\"res://assets/dialog_style/custom_choice_panel_hovered.tres\"",
+"boxes_stylebox_normal": "\"res://assets/dialog_style/custom_choice_panel_normal.tres\"",
+"boxes_v_separation": "30.0",
+"font_custom": "\"res://font/Pix32.ttf\"",
+"font_size_custom": "32.0",
+"font_size_use_global": "false",
+"font_use_global": "false",
+"text_color_custom": "Color(1, 0, 0, 1)",
+"text_color_disabled": "Color(0, 0.296875, 1, 1)",
+"text_color_focused": "Color(0.8666667, 0.8666667, 0.8666667, 1)",
+"text_color_hovered": "Color(0.21960784, 0.21568628, 0.21568628, 1)",
+"text_color_pressed": "Color(0.21960784, 0.21568628, 0.21568628, 1)"
+}
 
 [sub_resource type="Resource" id="Resource_nj2h6"]
 script = ExtResource("2_8wb7u")
@@ -83,4 +100,4 @@ layer_info = {
 "16": SubResource("Resource_nj2h6"),
 "17": SubResource("Resource_s634y")
 }
-metadata/_latest_layer = "13"
+metadata/_latest_layer = "15"
