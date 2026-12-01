@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://bl13x8qscfik0"]
+
+[ext_resource type="Script" uid="uid://c5p67ldm7g7ut" path="res://test_glitch.gd" id="1_icg84"]
+
+[node name="TestGlitch" type="Node2D" unique_id=1253140226]
+script = ExtResource("1_icg84")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=805059065]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.21960784, 0.7411765, 0.972549, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1478453917]
+offset_right = 1920.0
+offset_bottom = 1080.0
+theme_override_colors/font_color = Color(0.06666667, 0.09411765, 0.15294118, 1)
+theme_override_font_sizes/font_size = 96
+text = "TES GLITCH"
+horizontal_alignment = 1
+vertical_alignment = 1
