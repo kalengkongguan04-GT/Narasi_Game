@@ -49,7 +49,8 @@ overrides = {
 "normal_font": "\"res://font/Pix32.ttf\"",
 "text_size": "40.0",
 "text_use_global_font": "false",
-"text_use_global_size": "false"
+"text_use_global_size": "false",
+"typing_sounds_volume": "3.0"
 }
 
 [sub_resource type="Resource" id="Resource_1oh26"]
@@ -100,4 +101,4 @@ layer_info = {
 "16": SubResource("Resource_nj2h6"),
 "17": SubResource("Resource_s634y")
 }
-metadata/_latest_layer = "15"
+metadata/_latest_layer = "13"

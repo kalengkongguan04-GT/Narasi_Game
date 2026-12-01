@@ -14,6 +14,9 @@ var score: int = 0
 var next_spawn: String = ""   # titik muncul pemain di ruangan berikutnya
 var riwayat: Array[String] = []   # jejak pilihan di scene cerita bercabang
 
+
+var target_spawn_marker: String = ""
+
 func collect_item(id: String, value: int = 0) -> void:
 	if items.has(id):
 		return  # item yang sama tidak dihitung dua kali
