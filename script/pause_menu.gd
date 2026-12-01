@@ -12,9 +12,9 @@ const THEME_PATH := "res://Asset/UI UX/Pause Menu/PAUSE.tres"
 const BG_PATH := "res://Asset/UI UX/Pause Menu/Asset 10.png"
 
 # --- Ukuran dan posisi (ubah angkanya sambil dicoba) ---
-const BUTTON_WIDTH := 200       # lebar tombol (piksel)
-const BUTTON_HEIGHT := 44       # tinggi tombol
-const BUTTON_SPACING := 16      # jarak antar tombol
+const BUTTON_WIDTH := 400       # lebar tombol (piksel)
+const BUTTON_HEIGHT := 68      # tinggi tombol
+const BUTTON_SPACING := 32     # jarak antar tombol
 const TITLE_GAP := 40           # jarak antara tulisan PAUSE dan tombol pertama
 const CONTENT_OFFSET_Y := 0     # geser seluruh isi ke bawah (negatif = ke atas)
 const SHOW_SETTINGS_BUTTON := false   # desainmu hanya punya Continue, Restart, Back

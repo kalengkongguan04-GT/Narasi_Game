@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://0hufwjr5yiwa"]
 
-[ext_resource type="Script" uid="uid://dqhnvxe6pq86" path="res://script/mainmenu.gd" id="1_cwr5t"]
+[ext_resource type="Script" uid="uid://dqhnvxe6pq86" path="res://script/Mainmenu.gd" id="1_cwr5t"]
 [ext_resource type="Theme" uid="uid://vuovd3xkjiv6" path="res://Asset/UI UX/Main Menu/MAIN MENU.tres" id="1_n5p00"]
 [ext_resource type="Texture2D" uid="uid://1mx6ihfx6otq" path="res://Asset/UI UX/Setting/BG.png" id="3_eekkd"]
 [ext_resource type="Texture2D" uid="uid://b4b2qrhc8plsx" path="res://Asset/UI UX/Main Menu/TITLE.png" id="4_eekkd"]
@@ -35,10 +35,10 @@ offset_bottom = 23.0
 [node name="start" type="Button" parent="." unique_id=457549987]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 196.00002
-offset_top = 418.0
-offset_right = 298.85724
-offset_bottom = 453.7143
+offset_left = 191.50002
+offset_top = 503.0
+offset_right = 294.35724
+offset_bottom = 538.7143
 scale = Vector2(2.305, 2.305)
 theme = ExtResource("1_n5p00")
 text = "START"
@@ -46,10 +46,10 @@ text = "START"
 [node name="load" type="Button" parent="." unique_id=2070753322]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 196.00008
-offset_top = 516.12
-offset_right = 298.8573
-offset_bottom = 551.83435
+offset_left = 191.50008
+offset_top = 601.12
+offset_right = 294.3573
+offset_bottom = 636.83435
 scale = Vector2(2.305, 2.305)
 text = "LOAD
 "
@@ -57,10 +57,10 @@ text = "LOAD
 [node name="settings" type="Button" parent="." unique_id=79514067]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 196.00008
-offset_top = 608.735
-offset_right = 298.8573
-offset_bottom = 644.4493
+offset_left = 191.50008
+offset_top = 693.735
+offset_right = 294.3573
+offset_bottom = 729.4493
 scale = Vector2(2.305, 2.305)
 theme = ExtResource("1_n5p00")
 text = "SETTINGS"
@@ -68,10 +68,10 @@ text = "SETTINGS"
 [node name="exit" type="Button" parent="." unique_id=248974234]
 unique_name_in_owner = true
 layout_mode = 0
-offset_left = 196.00002
-offset_top = 704.0
-offset_right = 298.85718
-offset_bottom = 739.7143
+offset_left = 191.50002
+offset_top = 789.0
+offset_right = 294.35718
+offset_bottom = 824.7143
 scale = Vector2(2.305, 2.305)
 theme = ExtResource("1_n5p00")
 text = "EXIT"
@@ -141,6 +141,6 @@ layout_mode = 2
 text = "X"
 
 [node name="Title" type="Sprite2D" parent="." unique_id=684103447]
-position = Vector2(499.75, 234.5)
+position = Vector2(495.25, 319.5)
 scale = Vector2(1.3131635, 1.1791667)
 texture = ExtResource("4_eekkd")

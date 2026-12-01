@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cmlee2mctbx2t"]
+
+[ext_resource type="Script" uid="uid://biqcvn2ulu50b" path="res://script/glitch_layer.gd" id="1_ewo71"]
+[ext_resource type="Shader" uid="uid://csjgei600pgni" path="res://shader/glitch.gdshader" id="2_deq1l"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2x2fe"]
+shader = ExtResource("2_deq1l")
+shader_parameter/intensity = 0.0
+shader_parameter/block_size = 24.0
+shader_parameter/aberration = 0.01
+
+[node name="GlitchLayer" type="CanvasLayer" unique_id=1111300116]
+layer = 100
+script = ExtResource("1_ewo71")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=46450519]
+material = SubResource("ShaderMaterial_2x2fe")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2

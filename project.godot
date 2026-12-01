@@ -22,6 +22,8 @@ SaveManager="*uid://br40cvejw3851"
 Dialogic="*uid://ds2q0uclmolvu"
 AudioSettings="*uid://dhyu3nk2edlfm"
 PauseMenu="*uid://chxv17hblx5t4"
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
+Glitch="*res://scene/efek/glitch_layer.tscn"
 
 [dialogic]
 
@@ -85,7 +87,7 @@ window/stretch/aspect="expand"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/dialogic/plugin.cfg")
+enabled=PackedStringArray("res://addons/dialogic/plugin.cfg", "res://addons/godot_ai/plugin.cfg")
 
 [global_group]
 
