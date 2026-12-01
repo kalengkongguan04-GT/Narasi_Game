@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cdq3x67inedkw"]
+
+[ext_resource type="Script" uid="uid://78ap7i8uvuto" path="res://script/pintu.gd" id="1_t2urk"]
+[ext_resource type="Texture2D" uid="uid://dfn6yhjhftn6u" path="res://assets/room/Pintu.PNG" id="2_t2urk"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(68, 128)
+
+[node name="pintu" type="Node2D" unique_id=1678238640]
+script = ExtResource("1_t2urk")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1263342666]
+position = Vector2(-0.50006104, 1.5)
+scale = Vector2(1.9218746, 2.3281252)
+texture = ExtResource("2_t2urk")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1921672386]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1050048573]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="Label" type="Label" parent="." unique_id=483756432]
+offset_left = -10.0
+offset_top = -91.0
+offset_right = 10.0
+offset_bottom = -68.0
+text = "[E]"
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="Area2D" to="." method="_on_area_2d_body_exited"]

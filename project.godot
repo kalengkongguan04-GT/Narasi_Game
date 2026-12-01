@@ -24,6 +24,7 @@ AudioSettings="*uid://dhyu3nk2edlfm"
 PauseMenu="*uid://chxv17hblx5t4"
 _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 Glitch="*res://scene/efek/glitch_layer.tscn"
+AnimasiUi="*uid://4l3rqu4nc8ab"
 
 [dialogic]
 
@@ -33,7 +34,11 @@ directories/dch_directory={
 }
 directories/dtl_directory={
 "Baru": "res://dialog/Baru.dtl",
+"Jendela": "res://dialog/Jendela.dtl",
+"cermin": "res://dialog/cermin.dtl",
 "example1": "res://dialog/example1.dtl",
+"foto_keluarga": "res://dialog/foto_keluarga.dtl",
+"kalender": "res://dialog/kalender.dtl",
 "timeline2": "res://dialog/timeline2.dtl"
 }
 layout/style_directory={

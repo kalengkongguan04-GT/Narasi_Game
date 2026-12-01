@@ -1,0 +1,93 @@
+[gd_scene format=3 uid="uid://b8m78jstcmgos"]
+
+[ext_resource type="Script" uid="uid://b50reaqnqlg81" path="res://script/ruang_kerja.gd" id="1_rsg1y"]
+[ext_resource type="PackedScene" uid="uid://1j34ppc8w0fw" path="res://scene/player.tscn" id="2_bti4p"]
+[ext_resource type="Texture2D" uid="uid://j8juycemfy3n" path="res://assets/room/kamar/dinding.png" id="2_hfje1"]
+[ext_resource type="Texture2D" uid="uid://dfn6yhjhftn6u" path="res://assets/room/Pintu.PNG" id="3_7ugm1"]
+[ext_resource type="Texture2D" uid="uid://cawolc4f41bx3" path="res://assets/room/ruang_kerja/meja.png" id="3_txtkx"]
+[ext_resource type="Texture2D" uid="uid://ewfvhg1cidhb" path="res://assets/room/ruang_kerja/Kalender.png" id="6_acwpq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_pie5w"]
+size = Vector2(210.33778, 263.19043)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bti4p"]
+size = Vector2(68, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(100, 20)
+
+[node name="ruang_kerja" type="Node2D" unique_id=1507790933]
+script = ExtResource("1_rsg1y")
+
+[node name="dinding" type="StaticBody2D" parent="." unique_id=1512634275]
+position = Vector2(792, 584)
+scale = Vector2(9.142445, 0.25456858)
+collision_layer = 4
+collision_mask = 3
+metadata/_edit_group_ = true
+
+[node name="Dinding" type="Sprite2D" parent="dinding" unique_id=1600261283]
+position = Vector2(18.485207, -231.76465)
+scale = Vector2(0.21875985, 7.8564286)
+texture = ExtResource("2_hfje1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dinding" unique_id=2055237576]
+position = Vector2(18.321152, 881.88354)
+scale = Vector2(0.99999875, 0.9999986)
+shape = SubResource("RectangleShape2D_pie5w")
+
+[node name="Pintu" type="Node2D" parent="." unique_id=1182932382]
+position = Vector2(500, 710)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pintu" unique_id=708527657]
+position = Vector2(-0.5, 0)
+scale = Vector2(1.9218746, 2.3281252)
+texture = ExtResource("3_7ugm1")
+
+[node name="Pintu_dalam_ruang_kerja_marker" type="Marker2D" parent="Pintu" unique_id=1346467591]
+position = Vector2(0, 20)
+
+[node name="Area2D" type="Area2D" parent="Pintu" unique_id=932253846]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pintu/Area2D" unique_id=849503838]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_bti4p")
+
+[node name="Label" type="Label" parent="Pintu" unique_id=744324361]
+offset_left = -10.0
+offset_top = -91.0
+offset_right = 10.0
+offset_bottom = -68.0
+text = "[E]"
+
+[node name="player" parent="." unique_id=506976123 instance=ExtResource("2_bti4p")]
+position = Vector2(499, 723)
+
+[node name="Meja" type="Sprite2D" parent="." unique_id=1567911740]
+position = Vector2(952, 713)
+scale = Vector2(2, 2)
+texture = ExtResource("3_txtkx")
+
+[node name="kalender" type="Node2D" parent="." unique_id=973492485]
+position = Vector2(1200, 700)
+
+[node name="Sprite2D" type="Sprite2D" parent="kalender" unique_id=1648529842]
+scale = Vector2(0.6, 0.6)
+texture = ExtResource("6_acwpq")
+
+[node name="Area2D" type="Area2D" parent="kalender" unique_id=114440799]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kalender/Area2D" unique_id=1036341689]
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="Label" type="Label" parent="kalender" unique_id=1040802603]
+offset_left = -10.0
+offset_top = -45.0
+offset_right = 10.0
+offset_bottom = -22.0
+text = "[E]"
+
+[connection signal="body_entered" from="Pintu/Area2D" to="." method="_on_area_2d_body_entered_pintu"]
+[connection signal="body_exited" from="Pintu/Area2D" to="." method="_on_area_2d_body_exited_pintu"]
+[connection signal="body_entered" from="kalender/Area2D" to="." method="_on_area_2d_body_entered_kalender"]
+[connection signal="body_exited" from="kalender/Area2D" to="." method="_on_area_2d_body_exited_kalender"]

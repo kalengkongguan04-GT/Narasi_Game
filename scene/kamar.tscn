@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://bu70e17sovlvu"]
+
+[ext_resource type="Script" uid="uid://dy7gprhulcppb" path="res://script/kamar.gd" id="1_tgv5j"]
+[ext_resource type="Texture2D" uid="uid://j8juycemfy3n" path="res://assets/room/kamar/dinding.png" id="2_nfouf"]
+[ext_resource type="Script" uid="uid://dnwbh6oqhmvoe" path="res://script/foto_keluarga.gd" id="3_rlyqu"]
+[ext_resource type="Texture2D" uid="uid://cfy20gxs723j4" path="res://assets/room/kamar/foto_keluarga.PNG" id="4_tgv5j"]
+[ext_resource type="Script" uid="uid://i6ngvwyd6ilu" path="res://script/jendela.gd" id="5_hubrv"]
+[ext_resource type="Script" uid="uid://003my01eaelf" path="res://script/cermin.gd" id="6_gy6pt"]
+[ext_resource type="Texture2D" uid="uid://5ox8y37s3tuk" path="res://assets/room/kamar/jendela.PNG" id="6_hubrv"]
+[ext_resource type="PackedScene" uid="uid://1j34ppc8w0fw" path="res://scene/player.tscn" id="7_aksgo"]
+[ext_resource type="PackedScene" uid="uid://cdq3x67inedkw" path="res://scene/pintu.tscn" id="8_gkpvu"]
+[ext_resource type="Texture2D" uid="uid://b0la8hchiut7o" path="res://assets/room/kamar/Cermin.png" id="8_gy6pt"]
+[ext_resource type="Texture2D" uid="uid://dnkvslek2g5of" path="res://assets/room/kamar/Kasur.PNG" id="11_aksgo"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4wspe"]
+size = Vector2(210.33778, 263.19043)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
+size = Vector2(76, 45)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
+size = Vector2(87.5, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_b1lj4"]
+size = Vector2(182, 80)
+
+[node name="kamar" type="Node2D" unique_id=1144989221]
+script = ExtResource("1_tgv5j")
+
+[node name="pintu_dalam_ruang_kamar_marker" type="Marker2D" parent="." unique_id=480597514]
+position = Vector2(1214, 728)
+
+[node name="dinding" type="StaticBody2D" parent="." unique_id=422966546]
+position = Vector2(792, 584)
+scale = Vector2(9.142445, 0.25456858)
+collision_layer = 4
+collision_mask = 3
+metadata/_edit_group_ = true
+
+[node name="Dinding" type="Sprite2D" parent="dinding" unique_id=2079939254]
+position = Vector2(18.485207, -231.76465)
+scale = Vector2(0.21875985, 7.8564286)
+texture = ExtResource("2_nfouf")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dinding" unique_id=339728602]
+position = Vector2(18.321152, 881.88354)
+scale = Vector2(0.99999875, 0.9999986)
+shape = SubResource("RectangleShape2D_4wspe")
+
+[node name="foto_keluarga" type="StaticBody2D" parent="." unique_id=362296468]
+script = ExtResource("3_rlyqu")
+
+[node name="Sprite2D" type="Sprite2D" parent="foto_keluarga" unique_id=769427527]
+position = Vector2(712, 700)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("4_tgv5j")
+
+[node name="Area2D" type="Area2D" parent="foto_keluarga" unique_id=1039271598]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="foto_keluarga/Area2D" unique_id=1164955989]
+position = Vector2(713, 709.5)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="Label" type="Label" parent="foto_keluarga" unique_id=345445134]
+offset_left = 703.0
+offset_top = 645.0
+offset_right = 726.0
+offset_bottom = 668.0
+text = "[E]"
+
+[node name="jendela" type="StaticBody2D" parent="." unique_id=1866327570]
+position = Vector2(0, 200)
+script = ExtResource("5_hubrv")
+
+[node name="Sprite2D" type="Sprite2D" parent="jendela" unique_id=1420764217]
+position = Vector2(466, 504)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("6_hubrv")
+
+[node name="Area2D" type="Area2D" parent="jendela" unique_id=1540791616]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="jendela/Area2D" unique_id=1615879174]
+position = Vector2(466.75, 501)
+shape = SubResource("RectangleShape2D_13qdw")
+
+[node name="Label" type="Label" parent="jendela" unique_id=1085174834]
+offset_left = 454.0
+offset_top = 423.0
+offset_right = 477.0
+offset_bottom = 446.0
+text = "[E]"
+
+[node name="cermin" type="StaticBody2D" parent="." unique_id=1116473393]
+position = Vector2(0, 200)
+script = ExtResource("6_gy6pt")
+
+[node name="Sprite2D" type="Sprite2D" parent="cermin" unique_id=411211893]
+position = Vector2(932, 508)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_gy6pt")
+
+[node name="Area2D" type="Area2D" parent="cermin" unique_id=1705796965]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="cermin/Area2D" unique_id=464461522]
+position = Vector2(930, 506)
+shape = SubResource("RectangleShape2D_xrivr")
+
+[node name="Label" type="Label" parent="cermin" unique_id=1107009071]
+offset_left = 921.0
+offset_top = 449.0
+offset_right = 944.0
+offset_bottom = 472.0
+text = "[E]"
+
+[node name="player" parent="." unique_id=506976123 instance=ExtResource("7_aksgo")]
+position = Vector2(1702, 724)
+
+[node name="pintu" parent="." unique_id=1678238640 instance=ExtResource("8_gkpvu")]
+position = Vector2(1214, 708)
+
+[node name="kasur" type="Node2D" parent="." unique_id=660571931]
+position = Vector2(1700, 700)
+
+[node name="Sprite2D" type="Sprite2D" parent="kasur" unique_id=1743684342]
+position = Vector2(137, 43)
+scale = Vector2(3.1, 3.1)
+texture = ExtResource("11_aksgo")
+
+[node name="Label" type="Label" parent="kasur" unique_id=48597838]
+offset_right = 40.0
+offset_bottom = 23.0
+
+[node name="Area2D" type="Area2D" parent="kasur" unique_id=112185176]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="kasur/Area2D" unique_id=1883069525]
+position = Vector2(130, 33)
+shape = SubResource("RectangleShape2D_b1lj4")
+
+[connection signal="body_entered" from="foto_keluarga/Area2D" to="foto_keluarga" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="foto_keluarga/Area2D" to="foto_keluarga" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="jendela/Area2D" to="jendela" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="jendela/Area2D" to="jendela" method="_on_area_2d_body_exited"]
+[connection signal="body_entered" from="cermin/Area2D" to="cermin" method="_on_area_2d_body_entered"]
+[connection signal="body_exited" from="cermin/Area2D" to="cermin" method="_on_area_2d_body_exited"]

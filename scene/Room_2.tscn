@@ -1,21 +1,112 @@
 [gd_scene format=3 uid="uid://daoeg1yrtiqjf"]
 
+[ext_resource type="Script" uid="uid://n25x0bti2ong" path="res://script/room_2.gd" id="1_1ot36"]
 [ext_resource type="Texture2D" uid="uid://co1n3sdp7chwl" path="res://icon.svg" id="1_3te36"]
+[ext_resource type="PackedScene" uid="uid://1j34ppc8w0fw" path="res://scene/player.tscn" id="2_punrv"]
+[ext_resource type="Texture2D" uid="uid://dfn6yhjhftn6u" path="res://assets/room/Pintu.PNG" id="3_akra1"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_punrv"]
-size = Vector2(129.17775, 141.41565)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_akra1"]
+size = Vector2(210.33778, 341.7548)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ot36"]
+size = Vector2(68, 128)
 
 [node name="Room" type="Node2D" unique_id=2146386048]
+script = ExtResource("1_1ot36")
 
-[node name="Ground" type="StaticBody2D" parent="." unique_id=1602588797]
-position = Vector2(574, 612)
+[node name="Ground" type="StaticBody2D" parent="." unique_id=28102360]
+position = Vector2(792, 584)
 scale = Vector2(9.142445, 0.25456858)
+collision_layer = 4
+collision_mask = 3
 metadata/_edit_group_ = true
 
-[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=1791939825]
+[node name="Sprite2D" type="Sprite2D" parent="Ground" unique_id=300165655]
+position = Vector2(18.703966, 113.34389)
+scale = Vector2(1.6424081, 2.7709987)
 texture = ExtResource("1_3te36")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=2099647628]
-position = Vector2(0.16407776, -3.9282227)
-scale = Vector2(0.99999946, 0.99999946)
-shape = SubResource("RectangleShape2D_punrv")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground" unique_id=266571320]
+position = Vector2(18.321152, 108.02588)
+scale = Vector2(0.99999905, 0.999999)
+shape = SubResource("RectangleShape2D_akra1")
+
+[node name="Pintu_ruang_kerja" type="Node2D" parent="." unique_id=1902672146]
+position = Vector2(600, 500)
+
+[node name="pintu_masuk_ruang_kerja_marker" type="Marker2D" parent="Pintu_ruang_kerja" unique_id=1755733822]
+position = Vector2(0, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pintu_ruang_kerja" unique_id=748993966]
+position = Vector2(-0.50003445, 1.5000068)
+scale = Vector2(1.9218746, 2.3281252)
+texture = ExtResource("3_akra1")
+
+[node name="ruang_kerja" type="Area2D" parent="Pintu_ruang_kerja" unique_id=607522920]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pintu_ruang_kerja/ruang_kerja" unique_id=1993506053]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_1ot36")
+
+[node name="Label" type="Label" parent="Pintu_ruang_kerja" unique_id=712796236]
+offset_left = -10.0
+offset_top = -91.0
+offset_right = 10.0
+offset_bottom = -68.0
+text = "[E]"
+
+[node name="Pintu_ruang_tamu" type="Node2D" parent="." unique_id=1675538967]
+position = Vector2(800, 500)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pintu_ruang_tamu" unique_id=225831249]
+position = Vector2(-0.50006104, 1.5)
+scale = Vector2(1.9218746, 2.3281252)
+texture = ExtResource("3_akra1")
+
+[node name="Area2D" type="Area2D" parent="Pintu_ruang_tamu" unique_id=228379418]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pintu_ruang_tamu/Area2D" unique_id=11969975]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_1ot36")
+
+[node name="Label" type="Label" parent="Pintu_ruang_tamu" unique_id=1365084876]
+offset_left = -10.0
+offset_top = -91.0
+offset_right = 10.0
+offset_bottom = -68.0
+text = "[E]"
+
+[node name="ruang_kerja_marker" type="Marker2D" parent="Pintu_ruang_tamu" unique_id=2124977829]
+position = Vector2(0, 10)
+
+[node name="Pintu_kamar" type="Node2D" parent="." unique_id=313056634]
+position = Vector2(400, 500)
+
+[node name="pintu_masuk_ruang_kamar_marker" type="Marker2D" parent="Pintu_kamar" unique_id=91245935]
+position = Vector2(0, 20)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pintu_kamar" unique_id=257465041]
+position = Vector2(-0.50006104, 1.5)
+scale = Vector2(1.9218746, 2.3281252)
+texture = ExtResource("3_akra1")
+
+[node name="area_pintu_kamar" type="Area2D" parent="Pintu_kamar" unique_id=1044493714]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pintu_kamar/area_pintu_kamar" unique_id=393409198]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_1ot36")
+
+[node name="Label" type="Label" parent="Pintu_kamar" unique_id=33403931]
+offset_left = -10.0
+offset_top = -91.0
+offset_right = 10.0
+offset_bottom = -68.0
+text = "[E]"
+
+[node name="player" parent="." unique_id=506976123 instance=ExtResource("2_punrv")]
+position = Vector2(400, 519)
+
+[connection signal="body_entered" from="Pintu_ruang_kerja/ruang_kerja" to="." method="_on_ruang_kerja_body_entered"]
+[connection signal="body_exited" from="Pintu_ruang_kerja/ruang_kerja" to="." method="_on_ruang_kerja_body_exited"]
+[connection signal="body_entered" from="Pintu_kamar/area_pintu_kamar" to="." method="_on_area_pintu_kamar_body_entered"]
+[connection signal="body_exited" from="Pintu_kamar/area_pintu_kamar" to="." method="_on_area_pintu_kamar_body_exited"]
