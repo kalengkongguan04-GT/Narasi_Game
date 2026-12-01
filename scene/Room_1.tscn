@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://bddfaqbksf4e2" path="res://script/item.gd" id="1_gpifu"]
 [ext_resource type="Texture2D" uid="uid://co1n3sdp7chwl" path="res://icon.svg" id="1_gycaw"]
 [ext_resource type="PackedScene" uid="uid://bfc4eq4gw3xpw" path="res://scene/npc.tscn" id="3_ydvtk"]
-[ext_resource type="PackedScene" uid="uid://1j34ppc8w0fw" path="res://scene/player.tscn" id="4_gpifu"]
+[ext_resource type="PackedScene" uid="uid://1j34ppc8w0fw" path="res://scene/Player.tscn" id="4_gpifu"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(56, 11)
