@@ -209,11 +209,12 @@ static func _jalankan_ketukan_internal(tree: SceneTree) -> void:
 			await _putar_monolog_kamar_dan_lanjut(tree)
 			return
 		elif current_loop == 4:
-			Dialogic.start(AKHIR_ACT1_TIMELINE)
+			Dialogic.start(TRANSISI_LOOP_TIMELINE)
 			await tree.process_frame
 			while not is_dialogic_idle():
 				await tree.process_frame
 			_ketukan_sedang_berjalan = false
+			await Act2Manager.mulai()
 			return
 
 	_ketukan_sedang_berjalan = false

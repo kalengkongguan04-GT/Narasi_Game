@@ -95,6 +95,7 @@ Catatan:
 - [~] Scene Kamar, Ruang Kerja, Ruang Tamu (`kamar.tscn`, `ruang_kerja.tscn` + Komputer placeholder, dan `scene/act1/ruang_tamu.tscn` + TV placeholder sudah ada & bisa diinteraksi)
 - [x] Timeline Loop 1 (`kamar_pilihan.dtl`, `pintu_kamar.dtl`, `pintu_ruang_kerja.dtl`, `pintu_ruang_tamu.dtl`, `ruang_kerja_masuk.dtl`, `komputer.dtl`, `kalender.dtl`, `ruang_tamu_masuk.dtl`, `tv.dtl`, ketukan pintu & `dialog_bertiga.dtl`, `monolog_kamar.dtl`, dan `transisi_loop.dtl` sudah dibuat & dites sampai Loop 2)
 - [x] Timeline Loop 2, 3, 4 (`bangun_loop2.dtl`, `bangun_loop3.dtl`, `bangun_loop4.dtl`, `kabur.dtl`, `akhir_act1.dtl`, `komputer.dtl` Loop 3, serta `dialog_bertiga.dtl` & `monolog_kamar.dtl` Loop 2–4 sudah dibuat & dites sampai kembali ke main menu)
+- [x] Integrasi A-2 (`act1_progress.gd`: akhir Loop 4 memanggil `TRANSISI_LOOP_TIMELINE` lalu `Act2Manager.mulai()`, tanpa reset di akhir Loop 4; reset dilakukan oleh `Act3Manager.mulai()`)
 - [ ] Cutscene 1 sampai 5 (placeholder)
 - [x] Ending rahasia Tidur (`kamar_pilihan.dtl` + `ending_tidur.dtl` + `kamar.gd`, sudah dites Tidur 1–3 sampai kembali ke main menu)
 
@@ -162,4 +163,8 @@ Catatan:
   - Timeline diubah: `dialog/act1/dialog_bertiga.dtl` (cabang `{loop} == 2`, `3`, `4`), `dialog/act1/komputer.dtl` (cabang `{loop} == 3` + `[signal arg="komputer_loop3_selesai"]`, isi Loop 1–2 utuh), `dialog/act1/monolog_kamar.dtl` (cabang `{loop} == 3` + `[signal arg="glitch_besar"]`).
   - Script diubah: `script/act1/act1_progress.gd` (`mulai_loop3_kamar`, `jalankan_monolog_kamar_loop3`, `jalankan_kabur_loop4`, `AKHIR_ACT1_TIMELINE`), `script/kamar.gd`, `script/pintu.gd`, `script/ruang_kerja.gd`, `script/act1/ruang_tamu.gd`.
   - **Uji runtime (0 error game):** Alur penuh `Mainmenu → New Game → Loop 1 → Loop 2 → Loop 3 → Loop 4 (kabur → reload kamar tanpa naik loop → dialog_bertiga Loop 4 → Akhir Act 1 / Bersambung... → reset ke Mainmenu)` lulus (`loop=1,2,3,4` terverifikasi, tanpa pilihan Tidur di Loop 3–4, gerak terkunci saat dialog, tanpa penanda sisa antar loop); main ke-2 dari menu + siklus Tidur 1–3 & Ending Rahasia Tidur lulus.
-- Langkah berikutnya: commit 4C, lalu lanjut ke **A-2** (hubungkan akhir Loop 4 ke `Act2Manager.mulai()`).
+- **Progres A-2 (Integrasi Act 1 > Act 2 > Act 3 — selesai):**
+  - `script/act1/act1_progress.gd`: akhir Loop 4 setelah `dialog_bertiga.dtl` kini memutar fade hitam `TRANSISI_LOOP_TIMELINE` lalu memanggil `Act2Manager.mulai()` (menggantikan `AKHIR_ACT1_TIMELINE`, tanpa reset di akhir Loop 4; reset `Dialogic.VAR` + `Act1Progress` tetap dijalankan oleh `Act3Manager.mulai()` sebelum kembali ke `mainmenu.tscn`).
+  - `project.godot`: tidak diubah (`scene/audio/audio_manager.tscn` belum ada, registrasi `AudioManager` dilewati).
+  - **Uji runtime (0 error parse/game):** alur penuh `Mainmenu → New Game → Act 1 (Loop 1–4) → Act 2 (Turning Point: hakim) → Act 3 (jujur/jujur → ending1) → Mainmenu → New Game` terverifikasi mulus (seluruh variabel ter-reset saat kembali ke menu & New Game), plus cek singkat boot ke `mainmenu.tscn` bersih; cabang `ending2` (`pasrah`) dan `ending3` (`membela`) siap di-playtest manual oleh pemilik proyek.
+- Langkah berikutnya: playtest manual seluruh ending (`ending1`, `ending2`, `ending3`) lalu commit A-2.
