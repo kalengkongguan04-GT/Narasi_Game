@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://pkp152h50dxx" path="res://script/act1/ruang_tamu.gd" id="1_os0bi"]
 [ext_resource type="Texture2D" uid="uid://j8juycemfy3n" path="res://assets/room/kamar/dinding.png" id="2_voqif"]
 [ext_resource type="Texture2D" uid="uid://dfn6yhjhftn6u" path="res://assets/room/Pintu.PNG" id="3_4o0tk"]
-[ext_resource type="PackedScene" uid="uid://1j34ppc8w0fw" path="res://scene/Player.tscn" id="4_y3k1n"]
+[ext_resource type="PackedScene" uid="uid://1j34ppc8w0fw" path="res://scene/player.tscn" id="4_y3k1n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5y0wh"]
 size = Vector2(210.33778, 263.19043)

@@ -4,15 +4,33 @@ const SPEED = 200.0
 const JUMP_VELOCITY = -400.0
 
 @onready var animated_sprite = $AnimatedSprite2D
+var can_move = true
+var dialog_lock_move = true
 
 func _ready() -> void:
 	add_to_group("player")
+	Dialogic.timeline_started.connect(_on_dialog_start)
+	Dialogic.timeline_ended.connect(_on_dialog_ended)
 
+func _on_dialog_start():
+	if dialog_lock_move:
+		can_move = false
+		
+func _on_dialog_ended():
+	if dialog_lock_move:
+		can_move = true
 
 func _physics_process(delta: float) -> void:
 	# Gravity
 	if not is_on_floor():
 		velocity += get_gravity() * delta
+		
+	if not can_move or AnimasiUi.is_transitioning:
+		velocity.x = move_toward(velocity.x, 0, SPEED)
+		move_and_slide()
+		if is_on_floor():
+			animated_sprite.play("idle")
+		return
 
 	# Jump
 	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
