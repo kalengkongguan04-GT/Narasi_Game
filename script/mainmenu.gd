@@ -104,6 +104,7 @@ func _start_new_game() -> void:
 	if game_scene.is_empty():
 		push_error("mainmenu: 'game_scene' belum diisi di Inspector!")
 		return
+	Act1Progress.reset_progress()
 	SaveManager.new_game(game_scene)
 	_go_to(game_scene, "game_scene")
 

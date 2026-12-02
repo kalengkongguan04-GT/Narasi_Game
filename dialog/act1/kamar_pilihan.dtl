@@ -9,7 +9,8 @@ elif {tidur_count} == 1:
 else:
 	MC: Masih sama. Dan kepalaku terasa lebih berat dari tadi.
 
-- Tidur lagi
+label pilihan
+- Tidur lagi | [if {loop} <= 2]
 	if {tidur_count} == 0:
 		MC: Mungkin aku cuma masih mengantuk. Tidur sebentar lagi tidak apa-apa.
 		leave MC

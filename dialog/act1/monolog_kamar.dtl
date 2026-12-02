@@ -1,0 +1,16 @@
+if {loop} == 1:
+	(MC duduk di tepi ranjang.)
+	join MC right
+	MC: Tadi terasa begitu nyata. Tangannya, suara tawanya.
+	MC: Pasti ini cuma mimpi. Mimpi yang terlalu indah untuk orang sepertiku.
+	MC: Kalau aku tidur sekarang, pasti aku bangun di tempat yang seharusnya.
+	MC: Tapi kalau ini mimpi... boleh, kan, aku menikmatinya sedikit lagi?
+	leave MC
+	(MC berbaring dan memejamkan mata.)
+elif {loop} == 2:
+	(MC duduk di tepi ranjang.)
+	join MC right
+	MC: Apa yang sebenarnya terjadi padaku?
+	MC: Kalau aku tidur lagi... apakah semuanya mulai dari awal?
+	leave MC
+	(MC berbaring dan memejamkan mata.)

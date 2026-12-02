@@ -20,5 +20,6 @@ if {loop} == 1:
 	[signal arg="glitch_kecil"]
 	MC: ...Iya. Mungkin aku cuma ngelantur.
 	Istri: Istirahat saja dulu. Kamu kelihatan capek.
+	MC: Iya. Aku ke kamar dulu.
 	Anak: Ayah jangan lupa janji es krimnya!
 	MC: Tidak akan lupa.

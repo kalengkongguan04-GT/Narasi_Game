@@ -22,9 +22,9 @@ SaveManager="*uid://br40cvejw3851"
 Dialogic="*uid://ds2q0uclmolvu"
 AudioSettings="*uid://dhyu3nk2edlfm"
 PauseMenu="*uid://chxv17hblx5t4"
-_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 Glitch="*res://scene/efek/glitch_layer.tscn"
 AnimasiUi="*uid://4l3rqu4nc8ab"
+_mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
 [dialogic]
 
@@ -38,6 +38,7 @@ directories/dch_directory={
 directories/dtl_directory={
 "Jendela": "res://dialog/Jendela.dtl",
 "act1/kalender": "res://dialog/act1/kalender.dtl",
+"bangun_loop2": "res://dialog/act1/bangun_loop2.dtl",
 "cermin": "res://dialog/cermin.dtl",
 "dialog_bertiga": "res://dialog/act1/dialog_bertiga.dtl",
 "ending_tidur": "res://dialog/act1/ending_tidur.dtl",
@@ -46,12 +47,14 @@ directories/dtl_directory={
 "kalender": "res://dialog/kalender.dtl",
 "kamar_pilihan": "res://dialog/act1/kamar_pilihan.dtl",
 "komputer": "res://dialog/act1/komputer.dtl",
+"monolog_kamar": "res://dialog/act1/monolog_kamar.dtl",
 "pintu_kamar": "res://dialog/act1/pintu_kamar.dtl",
 "pintu_ruang_kerja": "res://dialog/act1/pintu_ruang_kerja.dtl",
 "pintu_ruang_tamu": "res://dialog/act1/pintu_ruang_tamu.dtl",
 "ruang_kerja_masuk": "res://dialog/act1/ruang_kerja_masuk.dtl",
 "ruang_tamu_masuk": "res://dialog/act1/ruang_tamu_masuk.dtl",
 "timeline2": "res://dialog/timeline2.dtl",
+"transisi_loop": "res://dialog/act1/transisi_loop.dtl",
 "tv": "res://dialog/act1/tv.dtl"
 }
 layout/style_directory={

@@ -1,6 +1,7 @@
 extends Node2D
 
 const TIMELINE_BANGUN := "res://dialog/act1/kamar_pilihan.dtl"
+const TIMELINE_BANGUN_LOOP2 := "res://dialog/act1/bangun_loop2.dtl"
 const TIMELINE_ENDING_TIDUR := "res://dialog/act1/ending_tidur.dtl"
 
 
@@ -14,10 +15,23 @@ func _ready() -> void:
 		if marker:
 			$player.global_position = marker.global_position
 		GameState.target_spawn_marker = ""
+	elif Act1Progress.sedang_monolog_kamar:
+		Act1Progress.sedang_monolog_kamar = false
 	else:
+		var is_awal_loop := Act1Progress.awal_loop
+		Act1Progress.awal_loop = false
 		await _wait_dialogic_idle()
 		if is_inside_tree():
-			Dialogic.start(TIMELINE_BANGUN)
+			if is_awal_loop:
+				var current_loop := int(Dialogic.VAR.get_variable("loop", 1))
+				if current_loop == 2:
+					Dialogic.start(TIMELINE_BANGUN_LOOP2)
+				elif current_loop == 1:
+					Dialogic.start(TIMELINE_BANGUN)
+				else:
+					Dialogic.start(TIMELINE_BANGUN, "pilihan")
+			else:
+				Dialogic.start(TIMELINE_BANGUN)
 
 
 func _wait_dialogic_idle() -> void:
@@ -33,11 +47,12 @@ func _exit_tree() -> void:
 func _on_dialogic_signal(argument: Variant) -> void:
 	match str(argument):
 		"tidur_ulang":
+			Act1Progress.awal_loop = false
 			AnimasiUi.ganti_scene("res://scene/kamar.tscn")
 		"mulai_ending_tidur":
 			await _wait_dialogic_idle()
 			if is_inside_tree():
 				Dialogic.start(TIMELINE_ENDING_TIDUR)
 		"ending_tidur_selesai":
-			Dialogic.VAR.reset()
+			Act1Progress.reset_progress()
 			AnimasiUi.ganti_scene("res://scene/mainmenu.tscn")

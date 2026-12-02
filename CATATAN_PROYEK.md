@@ -93,8 +93,8 @@ Catatan:
 - [x] Daftarkan 6 variabel Dialogic di `project.godot` (`loop`, `tidur_count`, `sudah_ruang_kerja`, `sudah_ruang_tamu`, `komputer_dibaca`, `kalender_dilihat`)
 - [x] Sistem pintu langsung via Choice Dialogic + Signal (`DoorNavigator`, tanpa lewat `Room_2.tscn`)
 - [~] Scene Kamar, Ruang Kerja, Ruang Tamu (`kamar.tscn`, `ruang_kerja.tscn` + Komputer placeholder, dan `scene/act1/ruang_tamu.tscn` + TV placeholder sudah ada & bisa diinteraksi)
-- [~] Timeline Loop 1 (`kamar_pilihan.dtl`, `pintu_kamar.dtl`, `pintu_ruang_kerja.dtl`, `pintu_ruang_tamu.dtl`, `ruang_kerja_masuk.dtl`, `komputer.dtl`, `kalender.dtl`, `ruang_tamu_masuk.dtl`, `tv.dtl`, ketukan pintu & `dialog_bertiga.dtl` sudah ada & dites; `monolog_kamar` / transisi ke Loop 2 belum)
-- [ ] Timeline Loop 2, 3, 4
+- [x] Timeline Loop 1 (`kamar_pilihan.dtl`, `pintu_kamar.dtl`, `pintu_ruang_kerja.dtl`, `pintu_ruang_tamu.dtl`, `ruang_kerja_masuk.dtl`, `komputer.dtl`, `kalender.dtl`, `ruang_tamu_masuk.dtl`, `tv.dtl`, ketukan pintu & `dialog_bertiga.dtl`, `monolog_kamar.dtl`, dan `transisi_loop.dtl` sudah dibuat & dites sampai Loop 2)
+- [~] Timeline Loop 2, 3, 4 (bangun Loop 2 `bangun_loop2.dtl` & `monolog_kamar.dtl` cabang Loop 2 sudah dibuat & dites; `dialog_bertiga` Loop 2 serta Loop 3–4 belum)
 - [ ] Cutscene 1 sampai 5 (placeholder)
 - [x] Ending rahasia Tidur (`kamar_pilihan.dtl` + `ending_tidur.dtl` + `kamar.gd`, sudah dites Tidur 1–3 sampai kembali ke main menu)
 
@@ -147,4 +147,9 @@ Catatan:
   - `script/act1/act1_progress.gd`: `cek_ketukan()` menunggu Dialogic idle, memastikan `ketukan_sudah_terjadi` hanya berjalan sekali per loop ketika `sudah_ruang_kerja && sudah_ruang_tamu`, memindahkan player ke `ruang_tamu.tscn` lewat `AnimasiUi.ganti_scene` jika belum di Ruang Tamu, lalu memutar `dialog_bertiga.dtl` dan mencetak `"4A selesai, lanjut ke 4B"` setelah selesai. Ditambah `is_busy()` untuk mengunci gerak & interaksi selama Dialogic/ketukan aktif.
   - `script/act1/door_navigator.gd` & `script/player.gd`: `DoorNavigator.is_busy()` mendelegasikan ke `Act1Progress.is_busy()`, dan `player.gd` mengunci gerak saat `dialog_lock_move and Act1Progress.is_busy()`.
   - **Hasil uji runtime (0 error game):** Kedua urutan (`Kamar → Ruang Kerja → Ruang Tamu` & `Kamar → Ruang Tamu → Ruang Kerja`) lulus — ketukan hanya aktif setelah interaksi ruangan ke-2 ditutup dan hanya 1x (diuji ulang TV setelahnya tidak memicu lagi), transisi otomatis ke Ruang Tamu berjalan mulus tanpa memutar ulang `ruang_tamu_masuk.dtl`, player terkunci penuh saat dialog & bergerak lagi setelah selesai.
-- Langkah berikutnya: Tahap 4B (`mulai_loop_berikutnya()`, `transisi_loop.dtl`, `monolog_kamar.dtl`, dan Loop 2 di `kamar.gd`).
+- **Progres Tahap 4B (Mekanisme pindah loop — selesai & dites):**
+  - Timeline baru di `dialog/act1/`: `transisi_loop.dtl` (fade hitam saja), `monolog_kamar.dtl` (cabang `{loop}` 1 & 2, tanpa menambah `tidur_count`), `bangun_loop2.dtl` (bangun Loop 2 lalu `jump kamar_pilihan/pilihan`).
+  - Timeline diubah: `dialog/act1/dialog_bertiga.dtl` (penambahan baris `MC: Iya. Aku ke kamar dulu.` di akhir `{loop} == 1`), `dialog/act1/kamar_pilihan.dtl` (label `pilihan` dan kondisi `[if {loop} <= 2]` pada opsi `Tidur lagi`).
+  - Script diubah: `script/act1/act1_progress.gd` (`mulai_loop_berikutnya()`, `reset_progress()`, transisi setelah `dialog_bertiga` di loop 1 & 2 ke `kamar.tscn` + `monolog_kamar.dtl`), `script/kamar.gd` (membedakan awal loop vs reload tidur-ulang + `ending_tidur_selesai` memanggil `Act1Progress.reset_progress()`), `script/mainmenu.gd` (`_start_new_game()` memanggil `Act1Progress.reset_progress()`).
+  - **Hasil uji runtime (2 putaran penuh tanpa menutup game, 0 error game):** Putaran 1 (`New Game → Kamar → Mencari tahu → Ruang Kerja → Ruang Tamu → ketukan → dialog_bertiga → monolog_kamar → transisi_loop → Loop 2 di Kamar [loop=2, penanda false, tidur_count=0] → pilihan muncul → Tidur 1–3 → Ending Rahasia → Main Menu`), lalu Putaran 2 (`New Game → Tidur 1 [tidur_count=1] → Mencari tahu → Ruang Tamu → Ruang Kerja → ketukan → dialog_bertiga → monolog_kamar → transisi_loop → Loop 2 di Kamar [loop=2, penanda false, tidur_count=1] → pilihan muncul → Tidur 2–3 → Ending Rahasia → Main Menu`).
+- Langkah berikutnya: isi `dialog_bertiga.dtl` Loop 2, lalu lanjut ke Loop 3 dan Loop 4.

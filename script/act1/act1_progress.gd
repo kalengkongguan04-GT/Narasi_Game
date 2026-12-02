@@ -1,12 +1,33 @@
 class_name Act1Progress
 extends RefCounted
 
+const KAMAR_SCENE := "res://scene/kamar.tscn"
 const RUANG_TAMU_SCENE := "res://scene/act1/ruang_tamu.tscn"
 const RUANG_TAMU_MARKER := "Pintu/Pintu_dalam_ruang_tamu_marker"
 const DIALOG_BERTIGA_TIMELINE := "res://dialog/act1/dialog_bertiga.dtl"
+const MONOLOG_KAMAR_TIMELINE := "res://dialog/act1/monolog_kamar.dtl"
+const TRANSISI_LOOP_TIMELINE := "res://dialog/act1/transisi_loop.dtl"
 
 static var ketukan_sudah_terjadi := false
 static var _ketukan_sedang_berjalan := false
+static var awal_loop := true
+static var sedang_monolog_kamar := false
+static var _sedang_pindah_loop := false
+
+
+static func reset_progress() -> void:
+	Dialogic.VAR.reset()
+	Dialogic.VAR.set_variable("loop", 1)
+	Dialogic.VAR.set_variable("tidur_count", 0)
+	Dialogic.VAR.set_variable("sudah_ruang_kerja", false)
+	Dialogic.VAR.set_variable("sudah_ruang_tamu", false)
+	Dialogic.VAR.set_variable("komputer_dibaca", false)
+	Dialogic.VAR.set_variable("kalender_dilihat", false)
+	ketukan_sudah_terjadi = false
+	_ketukan_sedang_berjalan = false
+	awal_loop = true
+	sedang_monolog_kamar = false
+	_sedang_pindah_loop = false
 
 
 static func is_dialogic_idle() -> bool:
@@ -19,7 +40,42 @@ static func is_dialogic_idle() -> bool:
 
 
 static func is_busy() -> bool:
-	return _ketukan_sedang_berjalan or not is_dialogic_idle()
+	return _ketukan_sedang_berjalan or _sedang_pindah_loop or not is_dialogic_idle()
+
+
+static func mulai_loop_berikutnya() -> void:
+	if _sedang_pindah_loop:
+		return
+	_sedang_pindah_loop = true
+
+	var tree := Engine.get_main_loop() as SceneTree
+	if tree == null:
+		_sedang_pindah_loop = false
+		return
+
+	while not is_dialogic_idle():
+		await tree.process_frame
+
+	var current_loop := int(Dialogic.VAR.get_variable("loop", 1))
+	Dialogic.VAR.set_variable("loop", current_loop + 1)
+	Dialogic.VAR.set_variable("sudah_ruang_kerja", false)
+	Dialogic.VAR.set_variable("sudah_ruang_tamu", false)
+	Dialogic.VAR.set_variable("komputer_dibaca", false)
+	Dialogic.VAR.set_variable("kalender_dilihat", false)
+	ketukan_sudah_terjadi = false
+
+	Dialogic.start(TRANSISI_LOOP_TIMELINE)
+	await tree.process_frame
+	while not is_dialogic_idle():
+		await tree.process_frame
+
+	awal_loop = true
+	AnimasiUi.ganti_scene(KAMAR_SCENE)
+	await tree.process_frame
+	while AnimasiUi.is_transitioning:
+		await tree.process_frame
+
+	_sedang_pindah_loop = false
 
 
 static func cek_ketukan() -> void:
@@ -57,6 +113,22 @@ static func cek_ketukan() -> void:
 		await tree.process_frame
 		while not is_dialogic_idle():
 			await tree.process_frame
-		print("4A selesai, lanjut ke 4B")
+
+		var current_loop := int(Dialogic.VAR.get_variable("loop", 1))
+		if current_loop == 1 or current_loop == 2:
+			sedang_monolog_kamar = true
+			AnimasiUi.ganti_scene(KAMAR_SCENE)
+			await tree.process_frame
+			while not is_dialogic_idle():
+				await tree.process_frame
+
+			if tree.current_scene != null and tree.current_scene.scene_file_path == KAMAR_SCENE:
+				Dialogic.start(MONOLOG_KAMAR_TIMELINE)
+				await tree.process_frame
+				while not is_dialogic_idle():
+					await tree.process_frame
+				_ketukan_sedang_berjalan = false
+				await mulai_loop_berikutnya()
+				return
 
 	_ketukan_sedang_berjalan = false
