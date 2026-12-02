@@ -1,0 +1,6 @@
+Siaran TV (Otomatis)\: "...Breaking News\: Sebuah kecelakaan lalu lintas tunggal terjadi pagi ini..."
+join MC right
+MC: Lagi? Siaran beritanya bahkan dimulai di detik yang sama persis seperti kemarin.
+leave MC
+set {sudah_ruang_tamu} = true
+[signal arg="cek_ketukan"]

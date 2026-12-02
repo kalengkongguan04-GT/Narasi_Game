@@ -1,6 +1,6 @@
 extends Node2D
 
-const PINTU_TIMELINE := "res://dialog/act1/pintu_kamar.dtl"
+const PINTU_TIMELINE := "res://dialog/act1/A1_sys_pintu_kamar.dtl"
 
 @onready var label = $Label
 var door_interact = false

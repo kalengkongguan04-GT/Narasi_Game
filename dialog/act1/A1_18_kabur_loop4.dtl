@@ -1,0 +1,13 @@
+[signal arg="bgm_act1"]
+join MC right
+MC: Tidak ada gunanya menunggu! Tidak tidur pun tetap mengulang! Aku harus keluar dari rumah terkutuk ini sekarang juga!
+leave MC
+# Berhenti di sini saat awal Loop 4 di kamar; bagian kabur dipicu dari PintuKeluar lewat label "kabur".
+[end_timeline]
+
+label kabur
+[signal arg="bgm_error"]
+[signal arg="glitch_besar"]
+[background arg="#000000ff" fade="0.6" wait="true"]
+Narasi\: "Aku mencoba keluar untuk pertama kalinya untuk mencari tau apa yang terjadi di luar tetapi..."
+[background fade="0.4" wait="true"]

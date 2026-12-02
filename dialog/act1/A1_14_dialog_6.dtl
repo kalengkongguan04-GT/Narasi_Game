@@ -1,0 +1,15 @@
+[signal arg="sfx_ketukan"]
+(Tok... tok... tok...)
+[signal arg="show_npc_tamu"]
+Risa: Lihat nih, Ridi bawa hasil—
+MC: Cukup! Jangan ulangi kalimat itu lagi! Kalian tidak sadar kita terjebak di hari yang sama?!
+Ridi: A-Ayah kenapa marah...?
+Risa: Tenang dulu. Ada apa denganmu hari ini? Kenapa kamu bicara seolah hari ini sudah pernah lewat?
+- Desak Risa
+	MC: Ini sudah ketiga kalinya kalian berdiri di depan pintu itu dengan rapor yang sama! Apa kalian benar-benar nyata?!
+	Risa: Kamu bicara apa sih? Kamu demam ya?
+	MC: Maaf... kepalaku sakit, kayaknya aku memang tidak enak badan.
+- Minta maaf dan pergi ke Ruang Kerja
+	MC: Maaf... kepalaku kacau. Aku harus mengecek sesuatu di ruang kerja sekarang.
+MC: (Batin) Percuma bertanya pada mereka. Aku harus cari tahu sendiri apa yang terjadi di luar sana.
+[signal arg="hide_npc_tamu"]

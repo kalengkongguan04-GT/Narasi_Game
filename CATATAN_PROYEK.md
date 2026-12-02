@@ -92,12 +92,11 @@ Catatan:
 - [x] Buat karakter (`.dch`) placeholder di `dialog/karakter/`: `MC`, `Istri`, `Anak`, `DarkMC`, `Tamu`
 - [x] Daftarkan variabel Dialogic di `project.godot` (6 variabel Act 1 + 5 variabel A-1: `babak`, `hasil_turning_point`, `jawaban_istri`, `jawaban_anak`, `ending_akhir`) + guard `babak == 1`
 - [x] Sistem pintu langsung via Choice Dialogic + Signal (`DoorNavigator`, tanpa lewat `Room_2.tscn`)
-- [~] Scene Kamar, Ruang Kerja, Ruang Tamu (`kamar.tscn`, `ruang_kerja.tscn` + Komputer placeholder, dan `scene/act1/ruang_tamu.tscn` + TV placeholder sudah ada & bisa diinteraksi)
-- [x] Timeline Loop 1 (`kamar_pilihan.dtl`, `pintu_kamar.dtl`, `pintu_ruang_kerja.dtl`, `pintu_ruang_tamu.dtl`, `ruang_kerja_masuk.dtl`, `komputer.dtl`, `kalender.dtl`, `ruang_tamu_masuk.dtl`, `tv.dtl`, ketukan pintu & `dialog_bertiga.dtl`, `monolog_kamar.dtl`, dan `transisi_loop.dtl` sudah dibuat & dites sampai Loop 2)
-- [x] Timeline Loop 2, 3, 4 (`bangun_loop2.dtl`, `bangun_loop3.dtl`, `bangun_loop4.dtl`, `kabur.dtl`, `akhir_act1.dtl`, `komputer.dtl` Loop 3, serta `dialog_bertiga.dtl` & `monolog_kamar.dtl` Loop 2–4 sudah dibuat & dites sampai kembali ke main menu)
-- [x] Integrasi A-2 (`act1_progress.gd`: akhir Loop 4 memanggil `TRANSISI_LOOP_TIMELINE` lalu `Act2Manager.mulai()`, tanpa reset di akhir Loop 4; reset dilakukan oleh `Act3Manager.mulai()`)
-- [ ] Cutscene 1 sampai 5 (placeholder)
-- [x] Ending rahasia Tidur (`kamar_pilihan.dtl` + `ending_tidur.dtl` + `kamar.gd`, sudah dites Tidur 1–3 sampai kembali ke main menu)
+- [x] Scene Kamar, Ruang Kerja, Ruang Tamu (`kamar.tscn`, `ruang_kerja.tscn`, `scene/act1/ruang_tamu.tscn` + `kasur`, `lemari`, `jam_dinding`, `PintuKeluar`, & `NPCs/*` sudah terhubung)
+- [x] Revisi lengkap Timeline Act 1 (`dialog/act1/A1_*.dtl` terstandarisasi Loop 1–4, auto-trigger `ML1–ML3`, objek `[ONCE-GLOBAL]` / `[ONCE/MATI]`, `A1_ending_tidur`, serta `AudioManager` Autoload)
+- [x] Integrasi A-2 (`act1_progress.gd`: akhir `A1_20_C5_transisi_act2.dtl` memanggil `Act2Manager.mulai()`, tanpa reset di akhir Loop 4; reset dilakukan oleh `Act3Manager.mulai()`)
+- [x] Cutscene 1 sampai 5 placeholder (`A1_1_C1`, `A1_6_C2`, `A1_9_C3`, `A1_17_C4`, `A1_20_C5`)
+- [x] Ending rahasia Tidur (`A1_3_kasur_loop1.dtl` / `A1_11_kasur_loop2.dtl` + `A1_ending_tidur.dtl` + `kamar.gd`)
 
 ## Aturan untuk AI yang mengerjakan project ini
 1. **Commit sebelum tugas besar.** Jangan mulai kalau ada perubahan yang belum di-commit tanpa bertanya.
@@ -176,4 +175,9 @@ Catatan:
     - Diuji runtime `Main Menu → New Game → Kamar → Ruang Kerja (Komputer + Kalender) → Ruang Tamu → TV`: `cek_ketukan()` berjalan normal (`sudah_ruang_kerja=true | sudah_ruang_tamu=true`) dan `dialog_bertiga.dtl` (`(Tok tok tok.)`) langsung aktif dengan 0 error.
     - Penyebab paling mungkin bila terasa terlewat: pemain hanya memeriksa salah satu dari 2 objek di Ruang Kerja (`komputer` tanpa `kalender` atau sebaliknya) sehingga `sudah_ruang_kerja` masih `false`, sementara belum ada SFX audio ketukan (jalur C belum menambah `AudioManager`/aset audio).
     - Ditambahkan pengingat spesifik pada `dialog/act1/komputer.dtl`, `dialog/act1/kalender.dtl`, dan `dialog/act1/tv.dtl` bila salah satu objek Ruang Kerja belum diperiksa, dan sudah diuji runtime alur `Komputer → TV (pengingat kalender) → kembali ke Ruang Kerja → Kalender → otomatis pindah ke Ruang Tamu & memutar dialog_bertiga.dtl` (0 error game).
-- Langkah berikutnya: terima pembaruan timeline/kabur/NPC, lalu commit perubahan yang ada.
+- Langkah berikutnya: playtest manual alur revisi Act 1 (Loop 1–4) dan commit perubahan bila sudah sesuai.
+- **Revisi Lengkap Act 1 (penamaan `A1_*`, AudioManager, NPC statis, & penanda `[ONCE]` — 2026-12-03):**
+  - `project.godot`: mendaftarkan Autoload `AudioManager` (`*res://scene/audio/audio_manager.tscn`, di bawah `Dialogic`) dan memperbarui `[dialogic] directories/dtl_directory` untuk seluruh timeline `A1_*`.
+  - `dialog/act1/`: membuat 36 timeline terstruktur sesuai draf resmi (`A1_1_C1_cutscene_pembuka.dtl` s.d. `A1_20_C5_transisi_act2.dtl`, `A1_ML1_RK`/`A1_ML1_RT`/`A1_ML2_RT`/`A1_ML2_RK`/`A1_ML3_RT`, `A1_ending_tidur`, `A1_obj_*`, `A1_sys_*`), memakai karakter `Risa` & `Ridi` serta sinyal audio/glitch Jalur C; 9 file `.dtl` lama masih tertinggal di folder karena `Access is denied` di Windows namun sudah dilepas dari `project.godot`.
+  - Script (`act1_progress.gd`, `kamar.gd`, `pintu.gd`, `ruang_kerja.gd`, `ruang_tamu.gd`, `cermin.gd`, `foto_keluarga.gd`, `jendela.gd`, `test_pintu.gd`): status `[ONCE - GLOBAL]` & `[ONCE / MATI]` disimpan statis di `Act1Progress`, objek `[ONCE - GLOBAL]` menampilkan `"..."` (`A1_obj_ulang.dtl`) pada interaksi ke-2+, `kasur`/`lemari`/`jam_dinding`/`PintuKeluar` terhubung, NPC statis `Risa`/`Ridi` tampil saat dialog bertiga/malam dan disembunyikan sesudahnya, pemicu ketukan Loop 1–2 menunggu `komputer_dibaca && sudah_ruang_tamu` (`ML1_RT`/`ML2_RT`), Loop 4 `PintuKeluar` masuk ke `A1_18` -> `A1_19` -> `A1_20_C5` -> `Act2Manager.mulai()`.
+  - **Uji minimal (0 error):** scan filesystem & boot via `project_run(mode="main")` sampai `mainmenu.tscn` terverifikasi `status="live"` dengan 0 error parse/compile/runtime di `editor` dan `game`.

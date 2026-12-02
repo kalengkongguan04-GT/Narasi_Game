@@ -1,0 +1,17 @@
+join MC right
+MC: Kepalaku masih terasa berat... dimana aku tempat ini terasa tidak asing. Apakah aku harus kembali tidur atau sebaiknya aku cari tau dimana aku.
+- Tidur
+	if {tidur_count} < 2:
+		MC: Masih terlalu pagi... Aku cuma butuh istirahat sebentar lagi.
+		leave MC
+		set {tidur_count} += 1
+		[signal arg="tidur_ulang"]
+	else:
+		leave MC
+		set {tidur_count} += 1
+		[signal arg="mulai_ending_tidur"]
+- Mencari Tau
+	MC: Tidak. Rasanya ada yang aneh dengan rumah ini. Aku harus melihat ke luar.
+	leave MC
+	set {tidur_count} = 0
+	[signal arg="mulai_eksplorasi"]

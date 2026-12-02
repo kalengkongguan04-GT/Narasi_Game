@@ -1,0 +1,4 @@
+[signal arg="bgm_stop"]
+[background arg="#000000ff" fade="1.5" wait="true"]
+Teks Layar\: "Amarah itu bukan sekadar mimpi. Kata-kata tajam yang baru saja terucap adalah luka nyata yang pernah kuciptakan sendiri dan kini akhirnya aku mengingatnya."
+[background fade="0.6" wait="true"]

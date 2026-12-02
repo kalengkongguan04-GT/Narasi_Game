@@ -1,0 +1,12 @@
+[signal arg="show_npc_tamu"]
+Risa: Akhirnya dibuka juga. Lihat nih, Ridi bawa hasil rapornya hari ini!
+Ridi: Ayah! Nilai matematika sama menggambarku bagus semua, lho! Ayo lihat!
+- Puji Ridi dengan hangat
+	MC: Wah, anak Ayah memang hebat. Kerja bagus, Nak.
+	Ridi: Hehe, makasih, Ayah!
+- Tanyakan soal sekolahnya
+	MC: Serius? Gimana di sekolah tadi, semuanya lancar?
+	Ridi: Lancar banget! Ibu guru juga bilang aku rajin!
+Risa: Tumben sekali hari ini Ayah senyumnya lebar begitu. Biasanya sibuk terus di depan komputer. Ayo masuk, Ibu buatkan teh hangat dulu.
+MC: Iya... Ayo masuk. Aku juga kangen suasana seperti ini.
+[signal arg="hide_npc_tamu"]

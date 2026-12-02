@@ -2,12 +2,17 @@
 Status: SELESAI
 Sedang mengerjakan: -
 File yang disentuh:
+- project.godot (daftarkan Autoload `AudioManager` + sinkronkan `directories/dtl_directory` Act 1 `A1_*`, Act 2 `A2_*`, & Act 3 `A3_*`)
+- dialog/act1/A1_*.dtl (36 timeline baru Act 1 Loop 1–4, auto-trigger `ML*`, objek `obj_*`, dan sistem `sys_*`; catatan: 9 file `.dtl` lama masih tertinggal di disk karena `Access is denied` di Windows tetapi sudah tidak terdaftar di `project.godot`)
 - script/act1/act1_progress.gd
-- script/pintu.gd (atas instruksi langsung PM: pemicu kabur Loop 4 dipindah keluar dari pintu kamar)
-- script/act1/ruang_tamu.gd (atas instruksi langsung PM: pemicu kabur Loop 4 dipindah ke `PintuKeluar`)
-- dialog/act1/komputer.dtl, dialog/act1/kalender.dtl, dialog/act1/tv.dtl (pengingat objek Ruang Kerja yang belum diperiksa agar pemicu ketukan pintu jelas)
-- scene/kamar.tscn (atas instruksi langsung PM untuk merapikan tata letak kamar)
-- scene/act1/ruang_tamu.tscn (atas instruksi langsung PM: geser `tv` ke tengah, tambah `PintuKeluar` di pojok kanan, & hubungkan sinyal `Area2D`)
+- script/act1/ruang_tamu.gd
+- script/act1/test_pintu.gd
+- script/kamar.gd
+- script/pintu.gd
+- script/ruang_kerja.gd
+- script/cermin.gd
+- script/foto_keluarga.gd
+- script/jendela.gd
 - CATATAN_PROYEK.md
 - kunci/A.md
-Terakhir diperbarui: 2026-12-03 03:24 WIB
+Terakhir diperbarui: 2026-12-03 06:18 WIB

@@ -1,0 +1,6 @@
+[signal arg="bgm_error"]
+[signal arg="glitch_besar"]
+[background arg="#000000ff" fade="1.2" wait="true"]
+(Hari yang sama berulang tanpa henti. Layar pecah dalam glitch.)
+Teks Layar\: "..."
+[background fade="0.6" wait="true"]

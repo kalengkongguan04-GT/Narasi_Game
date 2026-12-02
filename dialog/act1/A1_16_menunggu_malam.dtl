@@ -1,0 +1,14 @@
+(Kembali ke Kamar. Malam tiba.)
+join MC right
+MC: Kalau setiap kali tidur aku kembali ke pagi yang sama... berarti jawabannya jelas. Setidaknya aku akan mencoba keluar dari perulangan hari ini dengan tidak tidur.
+leave MC
+[signal arg="show_npc_risa"]
+(Risa masuk ke kamar.)
+Risa: Sudah malam sekali. Kamu belum mau tidur? Dari tadi kamu cuma berdiri di situ.
+MC: Oh iya, aku akan tidur nanti. Kamu duluan saja.
+Risa: Ya sudah... jangan terlalu dipaksakan ya. Aku tidur duluan.
+[signal arg="hide_npc_risa"]
+(Risa tertidur di kasur. MC tetap berdiri terjaga.)
+join MC right
+MC: (Batin) Tinggal beberapa jam lagi sampai tengah malam lewat. Bertahanlah... jangan sampai mataku terpejam.
+leave MC

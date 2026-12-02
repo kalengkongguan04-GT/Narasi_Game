@@ -1,0 +1,14 @@
+[signal arg="sfx_ketukan"]
+[signal arg="glitch_kecil"]
+(Tok... tok... tok...)
+Suara Risa (Dari balik pintu)\: "Ayah! Bisa tolong bukakan pintunya? Ridi bawa hasil rapornya—"
+MC: Diam. Berhenti pura-pura bahagia di depanku.
+[signal arg="show_npc_tamu"]
+(Pintu terbuka. Ingatan lama soal PHK, stres, dan amarah masa lalu kembali penuh.)
+Ridi: A-Ayah... Ini raporku—
+[signal arg="glitch_sedang"]
+MC: Aku baru saja kehilangan pekerjaanku, kepalaku hampir pecah, dan kalian masih saja berisik soal hal tidak penting?! Pergi dari hadapanku!
+Risa: Tolong jangan bentak anakmu seperti itu! Ada apa denganmu—
+[signal arg="glitch_besar"]
+MC: Jangan ikut campur! Kalian berdua cuma menambah beban pikiranku! Aku lelah dengan semua ini!
+[signal arg="hide_npc_tamu"]

@@ -1,0 +1,6 @@
+join MC right
+MC: (Melihat kalender) Tanggal 12 Desember lagi...? Tidak masuk akal. Apa aku masih bermimpi, atau aku harus memeriksa rumah ini sekali lagi?
+MC: Surel PHK tanggal 12 Desember 2012. Semuanya benar-benar mengulang dari awal.
+leave MC
+set {komputer_dibaca} = true
+[signal arg="cek_ketukan"]

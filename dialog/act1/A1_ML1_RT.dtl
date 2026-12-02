@@ -1,0 +1,6 @@
+Siaran TV (Otomatis)\: "...Breaking News\: Sebuah kecelakaan lalu lintas tunggal terjadi pagi ini di ruas jalan utama. Seorang pengendara mobil dilaporkan..."
+join MC right
+MC: Tunggu... Siluet mobil di layar itu... kenapa rasanya begitu familier dengan kepalaku yang berdenyut ini?
+leave MC
+set {sudah_ruang_tamu} = true
+[signal arg="cek_ketukan"]

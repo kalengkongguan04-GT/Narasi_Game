@@ -1,0 +1,6 @@
+[signal arg="sfx_rem_benturan"]
+[signal arg="bgm_kecelakaan"]
+[background arg="#000000ff" fade="0.8" wait="true"]
+Suara Orang 1\: "Tolong! Ada kecelakaan di depan!"
+Suara Orang 2\: "Cepat panggil ambulans! Pengemudinya masih bernapas, tapi tidak sadarkan diri!"
+[background fade="0.6" wait="true"]

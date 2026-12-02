@@ -1,0 +1,5 @@
+[signal arg="glitch_kecil"]
+Siaran TV (Otomatis)\: "...Breaking News\: Sebuah ke—kecelakaan lalu lintas..."
+join MC right
+MC: Lagi... berita ini lagi..!
+leave MC

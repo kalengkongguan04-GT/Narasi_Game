@@ -1,0 +1,5 @@
+[signal arg="bgm_error"]
+[signal arg="glitch_sedang"]
+[background arg="#000000ff" fade="1.2" wait="true"]
+Teks Layar\: "..."
+[background fade="0.6" wait="true"]

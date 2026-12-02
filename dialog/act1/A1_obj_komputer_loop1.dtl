@@ -1,0 +1,11 @@
+join MC right
+MC: Layarnya masih menyala. Ada surel terbuka di sini...
+Teks Layar\: "Pemberitahuan Pemutusan Hubungan Kerja — Efektif Desember 2012."
+MC: Baru saja aku di-PHK... Jadi ini hari itu.
+- Tutup surel
+	MC: Cukup. Aku tidak ingin membaca surat itu lagi.
+- Lihat ulang tanggalnya
+	MC: 12 Desember 2012. Tidak salah lagi, surat ini baru masuk pagi ini.
+leave MC
+set {komputer_dibaca} = true
+[signal arg="cek_ketukan"]

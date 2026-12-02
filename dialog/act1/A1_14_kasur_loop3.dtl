@@ -1,0 +1,17 @@
+join MC right
+MC: Lagi. Pagi yang sama lagi. Apa yang terjadi di sini? Dan kenapa kepalaku masih sakit... apakah aku tidur saja saat ini atau tetap cari tau yang terjadi saja?
+- Tidur
+	if {tidur_count} < 2:
+		MC: Biarlah... aku cuma butuh tidur sebentar lagi.
+		leave MC
+		set {tidur_count} += 1
+		[signal arg="tidur_ulang"]
+	else:
+		leave MC
+		set {tidur_count} += 1
+		[signal arg="mulai_ending_tidur"]
+- Mencari Tau
+	MC: Tidak. Aku harus tetap mencari tahu apa yang sebenarnya terjadi di rumah ini.
+	leave MC
+	set {tidur_count} = 0
+	[signal arg="mulai_eksplorasi"]

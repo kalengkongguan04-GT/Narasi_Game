@@ -1,0 +1,8 @@
+join MC right
+MC: Kalau rumah ini terjebak, setidaknya aku bisa lihat berita atau tanggal asli lewat internet.
+[signal arg="sfx_error_komputer"]
+[signal arg="glitch_sedang"]
+(Layar berkedip menampilkan error yang sama.)
+MC: Apa?! Tidak ada koneksi? Semua halaman web hanya menampilkan error yang sama... Seolah-olah dunia di luar rumah ini memang tidak pernah ada. Aku benar-benar dikurung di sini.
+leave MC
+[signal arg="komputer_loop3_selesai"]

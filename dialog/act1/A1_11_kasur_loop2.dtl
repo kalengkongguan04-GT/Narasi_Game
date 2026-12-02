@@ -1,0 +1,19 @@
+join MC right
+MC: Kepalaku masih sakit. Apakah aku masih bermimpi? Apa yang terjadi... apa aku tidur lagi saja atau aku cari tau dulu di sini apa yang terjadi?
+- Tidur
+	if {tidur_count} < 2:
+		MC: Mungkin aku hanya kurang tidur. Sekali lagi saja, pasti aku bangun di tempat yang benar.
+		leave MC
+		set {tidur_count} += 1
+		[signal arg="tidur_ulang"]
+	else:
+		leave MC
+		set {tidur_count} += 1
+		[signal arg="mulai_ending_tidur"]
+- Mencari Tau
+	MC: Tidak mungkin kebetulan. Aku harus cek ruang kerja dan ruang tamu lagi.
+	leave MC
+	set {tidur_count} = 0
+	set {komputer_dibaca} = false
+	set {sudah_ruang_tamu} = false
+	[signal arg="mulai_eksplorasi"]

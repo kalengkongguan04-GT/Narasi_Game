@@ -1,0 +1,18 @@
+[signal arg="sfx_ketukan"]
+(Tok... tok... tok...)
+Suara Risa (Dari balik pintu)\: "Ayah! Bisa tolong bukakan pintunya? Tangan Ibu penuh bawa tas rapor."
+join MC right
+MC: (Batin) Bahkan kalimatnya tidak berubah satu kata pun.
+leave MC
+[signal arg="show_npc_tamu"]
+Risa: Akhirnya dibuka juga. Lihat nih, Ridi bawa hasil rapornya hari ini!
+Ridi: Ayah! Nilai matematika sama menggambarku bagus semua, lho!
+MC: (Batin) Apa yang sebenarnya terjadi? Kenapa mereka tidak sadar hari ini sudah berulang?
+- Tanyakan soal kemarin
+	MC: Tunggu... Bukannya kalian sudah pulang dan menunjukkan rapor ini kemarin?
+	Risa: Kemarin? Rapor kan baru dibagikan pagi ini. Kamu kenapa, pucat begitu?
+- Ikuti alurnya saja
+	MC: Iya... nilai kalian—maksudku nilaimu bagus, Ridi. Tapi bukannya semua ini sudah terjadi?
+	Ridi: Hah? Ayah ngomong apa sih? Kan aku baru pulang.
+Risa: Kamu kecapekan ya? Sudah, ayo masuk dan istirahat sebentar. Ibu buatkan teh dulu.
+[signal arg="hide_npc_tamu"]

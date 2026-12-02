@@ -1,0 +1,7 @@
+join MC right
+MC: Buat apa mencari tahu? Di luar sana hanya ada lelah dan penyesalan. Di sini hangat, tenang... dan tidak ada yang perlu kuhadapi. Lebih baik aku tidur saja selamanya.
+leave MC
+[signal arg="bgm_stop"]
+[background arg="#000000ff" fade="1.5" wait="true"]
+Teks Ending\: "Dia memilih untuk tidak memikirkan apa pun dan terus tertidur di dalam mimpinya. Di dunia nyata, ia tidak pernah bangun lagi—pergi dalam diam tanpa pernah menyadari apa yang telah ia tinggalkan."
+[signal arg="ending_tidur_selesai"]
