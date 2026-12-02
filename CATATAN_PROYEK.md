@@ -89,12 +89,14 @@ Catatan:
 - [x] Glitch pojok per scene (`glitch_pojok.tscn`), kode dibuat
 - [ ] Tes glitch pojok per scene (menu bersih, scene bernode menyala, pindah scene)
 - [ ] Jawab pertanyaan yang masih terbuka di atas
-- [ ] Buat karakter (`.dch`) di editor Dialogic: `MC`, `Istri`, `Anak`
-- [ ] Scene Kamar, Ruang Kerja, Ruang Tamu
-- [ ] Timeline Loop 1
+- [x] Buat karakter (`.dch`) placeholder di `dialog/karakter/`: `MC`, `Istri`, `Anak`
+- [x] Daftarkan 6 variabel Dialogic di `project.godot` (`loop`, `tidur_count`, `sudah_ruang_kerja`, `sudah_ruang_tamu`, `komputer_dibaca`, `kalender_dilihat`)
+- [x] Sistem pintu langsung via Choice Dialogic + Signal (`DoorNavigator`, tanpa lewat `Room_2.tscn`)
+- [~] Scene Kamar, Ruang Kerja, Ruang Tamu (`kamar.tscn`, `ruang_kerja.tscn` + Komputer placeholder, dan `scene/act1/ruang_tamu.tscn` + TV placeholder sudah ada & bisa diinteraksi)
+- [~] Timeline Loop 1 (`kamar_pilihan.dtl`, `pintu_kamar.dtl`, `pintu_ruang_kerja.dtl`, `pintu_ruang_tamu.dtl`, `ruang_kerja_masuk.dtl`, `komputer.dtl`, `kalender.dtl`, `ruang_tamu_masuk.dtl`, `tv.dtl` sudah ada & dites; ketukan pintu, `dialog_bertiga`, `monolog_kamar` belum)
 - [ ] Timeline Loop 2, 3, 4
 - [ ] Cutscene 1 sampai 5 (placeholder)
-- [ ] Ending rahasia Tidur
+- [x] Ending rahasia Tidur (`kamar_pilihan.dtl` + `ending_tidur.dtl` + `kamar.gd`, sudah dites Tidur 1–3 sampai kembali ke main menu)
 
 ## Aturan untuk AI yang mengerjakan project ini
 1. **Commit sebelum tugas besar.** Jangan mulai kalau ada perubahan yang belum di-commit tanpa bertanya.
@@ -108,5 +110,36 @@ Catatan:
 
 ## Catatan terakhir
 - Act 1 sudah dipahami dari dokumen timeline. Sebagian pertanyaan sudah dijawab (ending rahasia Tidur, Loop 3 dan 4, siluet kecelakaan, nama, cutscene, glitch).
-- Langkah berikutnya: konfirmasi mekanik Tidur dan Loop 3, buat karakter placeholder, lalu tulis timeline Loop 1.
-- `git push` belum dilakukan (branch lokal lebih maju dari origin).
+- **Ringkasan serah terima (sesi Antigravity):**
+  1. **File yang dibuat/diubah (status `git status` sebelum edit catatan ini: `working tree clean`, sinkron dengan `origin/main`):**
+     - Dibuat: `shader/glitch.gdshader`, `script/glitch_layer.gd`, `scene/efek/glitch_layer.tscn`, `script/glitch_pojok_zona.gd`, `scene/efek/glitch_pojok.tscn`, `test_glitch.gd`, `test_glitch.tscn`, `dialog/karakter/{MC,Istri,Anak}.dch`, `dialog/act1/{pintu_kamar,pintu_ruang_kerja,pintu_ruang_tamu,kamar_pilihan,ending_tidur}.dtl`, `script/act1/{door_navigator.gd,ruang_tamu.gd,test_pintu.gd}`, `scene/act1/{ruang_tamu.tscn,test_pintu.tscn}`.
+     - Diubah: `project.godot` (Autoload `Glitch`, 6 variabel Dialogic, direktori `.dch`/`.dtl`), `script/pintu.gd`, `script/ruang_kerja.gd`, `script/kamar.gd`. Tidak ada file yang dihapus.
+  2. **Interaksi pintu (tanpa `Room_2.tscn`):**
+     - Ditangani oleh `script/act1/door_navigator.gd` (`DoorNavigator`) bersama `script/pintu.gd` (Kamar → `pintu_kamar.dtl`), `script/ruang_kerja.gd` (`pintu_ruang_kerja.dtl`), dan `script/act1/ruang_tamu.gd` (`pintu_ruang_tamu.dtl`).
+     - Alur: tekan `E` di pintu → tampil Choice Dialogic 2 opsi → kirim `[signal arg="pergi_*"]` → `DoorNavigator.handle_signal()` memanggil `AnimasiUi.ganti_scene(scene, marker)` langsung ke scene tujuan.
+     - `pintu.gd` masih dipakai sebagai script pintu di `kamar.tscn` (sudah diperbarui ke Dialogic Choice); `Room_2.tscn` & `room_2.gd` tidak lagi dipakai sebagai penghubung (masih tersimpan di repo).
+  3. **Pilihan Tidur / Mencari Tahu (`kamar_pilihan.dtl`, `ending_tidur.dtl`, `kamar.gd`):**
+     - Variabel `{tidur_count}` bertambah `+= 1` setiap memilih `Tidur lagi`.
+     - Tidur ke-1 (`0→1`) & ke-2 (`1→2`): monolog singkat → `[signal arg="tidur_ulang"]` → layar fade hitam via `AnimasiUi.ganti_scene("res://scene/kamar.tscn")` → `kamar.gd` menunggu transisi & layout Dialogic idle (`_wait_dialogic_idle()`) lalu membuka `kamar_pilihan.dtl` dengan monolog bangun ulang dan 2 pilihan lagi.
+     - Tidur ke-3 (`2→3`): kirim `[signal arg="mulai_ending_tidur"]` → jalankan `ending_tidur.dtl` (layar fade hitam `[background arg="#000000ff" fade="1.5" wait="true"]`, narasi rumah sakit, judul ending) → `[signal arg="ending_tidur_selesai"]` mereset `Dialogic.VAR.reset()` dan kembali ke `mainmenu.tscn`.
+  4. **Status pengujian:**
+     - Sudah dites (0 error runtime): glitch tengah (`test_glitch.tscn`), menu utama bebas glitch pojok, `test_pintu.tscn`, navigasi pintu langsung `Kamar → Ruang Kerja → Ruang Tamu → Kamar`, dan siklus penuh Tidur ke-1 → ke-2 → ke-3 → Ending Rahasia → reset variabel → Main Menu.
+     - Belum dites: `glitch_pojok.tscn` di dalam scene game + pindah scene, pilihan `Mencari tahu` secara penuh, alur mulai dari `mainmenu.tscn` (New Game/Load), signal glitch dari `.dtl`, serta interaksi objek lama (`jendela`, `cermin`, `foto_keluarga`, `kalender`).
+  5. **Belum selesai / catatan teknis:**
+     - Belum ada: aset gambar final Komputer & TV (saat ini memakai placeholder `ColorRect`), pemicu & cutscene ketukan pintu (`cek_ketukan()` baru berupa stub `print` status di `script/act1/act1_progress.gd`), `cutscene_1`–`5`, `dialog_bertiga`, `monolog_kamar`, dan Loop 2–4.
+     - Teknis: `SaveManager`/`Mainmenu.gd` belum menyimpan atau me-reset `Dialogic.VAR`, player belum dikunci saat dialog aktif, masih ada 3 warning `UNUSED_PARAMETER` (`delta`) di `foto_keluarga.gd`/`jendela.gd`/`cermin.gd`, dan file tes (`test_glitch.*`, `test_pintu.*`) masih ada di repo.
+- **Progres Tahap 3 (Interaksi Ruang Kerja & Ruang Tamu — selesai & dites):**
+  - Timeline baru di `dialog/act1/`: `ruang_kerja_masuk.dtl`, `komputer.dtl`, `kalender.dtl`, `ruang_tamu_masuk.dtl`, `tv.dtl` (Dialogic editor otomatis mendaftarkannya ke `directories/dtl_directory` di `project.godot`). `res://dialog/kalender.dtl` lama dibiarkan utuh tanpa diubah.
+  - `script/act1/act1_progress.gd` (`Act1Progress`): menyediakan `is_dialogic_idle()` (menunggu transisi/layout Dialogic sebelum monolog masuk diputar) dan stub `cek_ketukan()` yang mencetak `cek_ketukan | sudah_ruang_kerja=<bool> | sudah_ruang_tamu=<bool>`.
+  - **Ruang Kerja** (`scene/ruang_kerja.tscn`, `script/ruang_kerja.gd`):
+    - Monolog masuk `ruang_kerja_masuk.dtl` hanya diputar jika `komputer_dibaca == false` dan `kalender_dilihat == false`.
+    - Objek baru `komputer` (placeholder `ColorRect` + `Area2D` + `[E]`) menjalankan `komputer.dtl` (`[signal arg="glitch_kecil"]`, set `komputer_dibaca = true`).
+    - Objek lama `kalender` (sebelumnya memanggil `res://dialog/kalender.dtl` tanpa mengubah variabel) kini menjalankan `res://dialog/act1/kalender.dtl` (set `kalender_dilihat = true`).
+    - `sudah_ruang_kerja` hanya berubah menjadi `true` setelah **keduanya** (`komputer_dibaca` dan `kalender_dilihat`) `true`, memanggil `cek_ketukan()`, lalu memunculkan pengingat ke Ruang Tamu jika `sudah_ruang_tamu == false`.
+  - **Ruang Tamu** (`scene/act1/ruang_tamu.tscn`, `script/act1/ruang_tamu.gd`):
+    - Monolog masuk `ruang_tamu_masuk.dtl` (`"TV menyala."`) hanya diputar jika `sudah_ruang_tamu == false`.
+    - Objek baru `tv` (placeholder 2 `ColorRect` + `Area2D` + `[E]`) menjalankan `tv.dtl` (Reporter sebagai teks narasi `Reporter\: ...`, placeholder teks siluet kecelakaan, `[signal arg="glitch_kecil"]`, set `sudah_ruang_tamu = true`), memanggil `cek_ketukan()`, lalu memunculkan pengingat ke Ruang Kerja jika `sudah_ruang_kerja == false`.
+  - **Hasil uji runtime (0 error game):**
+    - Urutan normal (`Kamar → Ruang Kerja [Komputer → Kalender] → Ruang Tamu [TV]`): monolog masuk muncul 1x, `sudah_ruang_kerja` baru `true` setelah kedua objek selesai dibaca, `cek_ketukan()` mencetak `sudah_ruang_kerja=true | sudah_ruang_tamu=false` lalu `true | true`, pengingat muncul hanya saat ruangan sebelah belum selesai, dan masuk ulang Ruang Kerja tidak memutar monolog masuk lagi.
+    - Urutan terbalik (`Kamar → Ruang Tamu [TV] → Ruang Kerja [Kalender → Komputer] → Ruang Tamu`): pengingat ke Ruang Kerja muncul setelah TV, `cek_ketukan()` mencetak `false | true` lalu `true | true` setelah Komputer dibaca, dan masuk ulang Ruang Tamu tidak memutar monolog masuk lagi.
+- Langkah berikutnya: implementasi pemicu ketukan pintu pada `cek_ketukan()`, `cutscene_2`–`3`, `dialog_bertiga`, dan `monolog_kamar` untuk menutup Loop 1.

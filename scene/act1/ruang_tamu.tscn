@@ -11,6 +11,9 @@ size = Vector2(210.33778, 263.19043)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2e52u"]
 size = Vector2(68, 128)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_os0bi"]
+size = Vector2(110, 80)
+
 [node name="ruang_tamu" type="Node2D" unique_id=584846202]
 script = ExtResource("1_os0bi")
 
@@ -64,5 +67,36 @@ offset_bottom = 423.0
 theme_override_font_sizes/font_size = 32
 text = "RUANG TAMU (Placeholder)"
 
+[node name="tv" type="Node2D" parent="." unique_id=1379304955]
+position = Vector2(1000, 700)
+
+[node name="Frame" type="ColorRect" parent="tv" unique_id=1412206741]
+offset_left = -45.0
+offset_top = -55.0
+offset_right = 45.0
+offset_bottom = 15.0
+color = Color(0.12156863, 0.16078432, 0.21568628, 1)
+
+[node name="Layar" type="ColorRect" parent="tv" unique_id=1745185896]
+offset_left = -37.0
+offset_top = -47.0
+offset_right = 37.0
+offset_bottom = 3.0
+color = Color(0.5764706, 0.77254903, 0.99215686, 1)
+
+[node name="Area2D" type="Area2D" parent="tv" unique_id=1106370096]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="tv/Area2D" unique_id=1185602112]
+shape = SubResource("RectangleShape2D_os0bi")
+
+[node name="Label" type="Label" parent="tv" unique_id=2015039710]
+offset_left = -10.0
+offset_top = -85.0
+offset_right = -9.0
+offset_bottom = -62.0
+text = "[E]"
+
 [connection signal="body_entered" from="Pintu/Area2D" to="." method="_on_area_2d_body_entered_pintu"]
 [connection signal="body_exited" from="Pintu/Area2D" to="." method="_on_area_2d_body_exited_pintu"]
+[connection signal="body_entered" from="tv/Area2D" to="." method="_on_area_2d_body_entered_tv"]
+[connection signal="body_exited" from="tv/Area2D" to="." method="_on_area_2d_body_exited_tv"]

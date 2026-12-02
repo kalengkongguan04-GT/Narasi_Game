@@ -1,0 +1,10 @@
+Angka 12 dilingkari tinta merah.
+MC: Tanggal dua belas. Dilingkari merah.
+MC: Seakan hari ini bukan hari biasa.
+set {kalender_dilihat} = true
+if {komputer_dibaca} == true and {kalender_dilihat} == true:
+	if {sudah_ruang_kerja} == false:
+		set {sudah_ruang_kerja} = true
+		[signal arg="cek_ketukan"]
+	if {sudah_ruang_tamu} == false:
+		MC: Rasanya masih ada yang belum kulihat. Coba ke ruang tamu.

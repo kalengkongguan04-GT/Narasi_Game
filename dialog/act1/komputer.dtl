@@ -1,0 +1,13 @@
+Tertanggal 12 Desember 2012. Dengan berat hati kami memberitahukan bahwa kontrak kerja Anda berakhir efektif hari ini.
+MC: Dua belas Desember... dua ribu dua belas?
+[signal arg="glitch_kecil"]
+MC: Itu bertahun-tahun yang lalu. Tidak mungkin.
+MC: Dan surat ini... aku baru saja dipecat.
+MC: Pantas saja dadaku terasa sesak sejak tadi.
+set {komputer_dibaca} = true
+if {komputer_dibaca} == true and {kalender_dilihat} == true:
+	if {sudah_ruang_kerja} == false:
+		set {sudah_ruang_kerja} = true
+		[signal arg="cek_ketukan"]
+	if {sudah_ruang_tamu} == false:
+		MC: Rasanya masih ada yang belum kulihat. Coba ke ruang tamu.

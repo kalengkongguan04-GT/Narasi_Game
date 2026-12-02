@@ -1,0 +1,10 @@
+Reporter\: Berita terkini. Sebuah mobil dilaporkan hilang kendali dan menghantam pembatas di jalur utama kota. Korban dilarikan ke rumah sakit terdekat. Identitas korban belum diketahui.
+(Siluet kecelakaan, tanpa detail.)
+[signal arg="glitch_kecil"]
+MC: Kecelakaan...
+MC: Kenapa dadaku sakit melihat ini?
+if {sudah_ruang_tamu} == false:
+	set {sudah_ruang_tamu} = true
+	[signal arg="cek_ketukan"]
+if {sudah_ruang_kerja} == false:
+	MC: Mungkin di ruang kerja aku bisa menemukan sesuatu.

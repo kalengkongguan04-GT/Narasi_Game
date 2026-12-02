@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://b8m78jstcmgos"]
 
 [ext_resource type="Script" uid="uid://b50reaqnqlg81" path="res://script/ruang_kerja.gd" id="1_rsg1y"]
-[ext_resource type="PackedScene" uid="uid://1j34ppc8w0fw" path="res://scene/player.tscn" id="2_bti4p"]
+[ext_resource type="PackedScene" uid="uid://1j34ppc8w0fw" path="res://scene/Player.tscn" id="2_bti4p"]
 [ext_resource type="Texture2D" uid="uid://j8juycemfy3n" path="res://assets/room/kamar/dinding.png" id="2_hfje1"]
 [ext_resource type="Texture2D" uid="uid://dfn6yhjhftn6u" path="res://assets/room/Pintu.PNG" id="3_7ugm1"]
 [ext_resource type="Texture2D" uid="uid://cawolc4f41bx3" path="res://assets/room/ruang_kerja/meja.png" id="3_txtkx"]
@@ -15,6 +15,9 @@ size = Vector2(68, 128)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
 size = Vector2(100, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rsg1y"]
+size = Vector2(100, 60)
 
 [node name="ruang_kerja" type="Node2D" unique_id=1507790933]
 script = ExtResource("1_rsg1y")
@@ -87,7 +90,30 @@ offset_right = 10.0
 offset_bottom = -22.0
 text = "[E]"
 
+[node name="komputer" type="Node2D" parent="." unique_id=927345628]
+position = Vector2(952, 700)
+
+[node name="Placeholder" type="ColorRect" parent="komputer" unique_id=1045934818]
+offset_left = -24.0
+offset_top = -18.0
+offset_right = 4.0
+color = Color(0.45, 0.85, 1, 0.75)
+
+[node name="Area2D" type="Area2D" parent="komputer" unique_id=191636068]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="komputer/Area2D" unique_id=799605004]
+shape = SubResource("RectangleShape2D_rsg1y")
+
+[node name="Label" type="Label" parent="komputer" unique_id=464325148]
+offset_left = -10.0
+offset_top = -65.0
+offset_right = -9.0
+offset_bottom = -42.0
+text = "[E]"
+
 [connection signal="body_entered" from="Pintu/Area2D" to="." method="_on_area_2d_body_entered_pintu"]
 [connection signal="body_exited" from="Pintu/Area2D" to="." method="_on_area_2d_body_exited_pintu"]
 [connection signal="body_entered" from="kalender/Area2D" to="." method="_on_area_2d_body_entered_kalender"]
 [connection signal="body_exited" from="kalender/Area2D" to="." method="_on_area_2d_body_exited_kalender"]
+[connection signal="body_entered" from="komputer/Area2D" to="." method="_on_area_2d_body_entered_komputer"]
+[connection signal="body_exited" from="komputer/Area2D" to="." method="_on_area_2d_body_exited_komputer"]
