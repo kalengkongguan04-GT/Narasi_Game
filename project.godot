@@ -39,6 +39,7 @@ directories/dtl_directory={
 "Jendela": "res://dialog/Jendela.dtl",
 "act1/kalender": "res://dialog/act1/kalender.dtl",
 "cermin": "res://dialog/cermin.dtl",
+"dialog_bertiga": "res://dialog/act1/dialog_bertiga.dtl",
 "ending_tidur": "res://dialog/act1/ending_tidur.dtl",
 "example1": "res://dialog/example1.dtl",
 "foto_keluarga": "res://dialog/foto_keluarga.dtl",

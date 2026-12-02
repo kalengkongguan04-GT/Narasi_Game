@@ -93,7 +93,7 @@ Catatan:
 - [x] Daftarkan 6 variabel Dialogic di `project.godot` (`loop`, `tidur_count`, `sudah_ruang_kerja`, `sudah_ruang_tamu`, `komputer_dibaca`, `kalender_dilihat`)
 - [x] Sistem pintu langsung via Choice Dialogic + Signal (`DoorNavigator`, tanpa lewat `Room_2.tscn`)
 - [~] Scene Kamar, Ruang Kerja, Ruang Tamu (`kamar.tscn`, `ruang_kerja.tscn` + Komputer placeholder, dan `scene/act1/ruang_tamu.tscn` + TV placeholder sudah ada & bisa diinteraksi)
-- [~] Timeline Loop 1 (`kamar_pilihan.dtl`, `pintu_kamar.dtl`, `pintu_ruang_kerja.dtl`, `pintu_ruang_tamu.dtl`, `ruang_kerja_masuk.dtl`, `komputer.dtl`, `kalender.dtl`, `ruang_tamu_masuk.dtl`, `tv.dtl` sudah ada & dites; ketukan pintu, `dialog_bertiga`, `monolog_kamar` belum)
+- [~] Timeline Loop 1 (`kamar_pilihan.dtl`, `pintu_kamar.dtl`, `pintu_ruang_kerja.dtl`, `pintu_ruang_tamu.dtl`, `ruang_kerja_masuk.dtl`, `komputer.dtl`, `kalender.dtl`, `ruang_tamu_masuk.dtl`, `tv.dtl`, ketukan pintu & `dialog_bertiga.dtl` sudah ada & dites; `monolog_kamar` / transisi ke Loop 2 belum)
 - [ ] Timeline Loop 2, 3, 4
 - [ ] Cutscene 1 sampai 5 (placeholder)
 - [x] Ending rahasia Tidur (`kamar_pilihan.dtl` + `ending_tidur.dtl` + `kamar.gd`, sudah dites Tidur 1–3 sampai kembali ke main menu)
@@ -142,4 +142,9 @@ Catatan:
   - **Hasil uji runtime (0 error game):**
     - Urutan normal (`Kamar → Ruang Kerja [Komputer → Kalender] → Ruang Tamu [TV]`): monolog masuk muncul 1x, `sudah_ruang_kerja` baru `true` setelah kedua objek selesai dibaca, `cek_ketukan()` mencetak `sudah_ruang_kerja=true | sudah_ruang_tamu=false` lalu `true | true`, pengingat muncul hanya saat ruangan sebelah belum selesai, dan masuk ulang Ruang Kerja tidak memutar monolog masuk lagi.
     - Urutan terbalik (`Kamar → Ruang Tamu [TV] → Ruang Kerja [Kalender → Komputer] → Ruang Tamu`): pengingat ke Ruang Kerja muncul setelah TV, `cek_ketukan()` mencetak `false | true` lalu `true | true` setelah Komputer dibaca, dan masuk ulang Ruang Tamu tidak memutar monolog masuk lagi.
-- Langkah berikutnya: implementasi pemicu ketukan pintu pada `cek_ketukan()`, `cutscene_2`–`3`, `dialog_bertiga`, dan `monolog_kamar` untuk menutup Loop 1.
+- **Progres Tahap 4A (Ketukan pintu & Dialog bertiga Loop 1 — selesai & dites):**
+  - Timeline baru: `dialog/act1/dialog_bertiga.dtl` (kondisi `{loop} == 1`, karakter `MC`/`Istri`/`Anak`, ketukan + rapor placeholder + `[signal arg="glitch_kecil"]`).
+  - `script/act1/act1_progress.gd`: `cek_ketukan()` menunggu Dialogic idle, memastikan `ketukan_sudah_terjadi` hanya berjalan sekali per loop ketika `sudah_ruang_kerja && sudah_ruang_tamu`, memindahkan player ke `ruang_tamu.tscn` lewat `AnimasiUi.ganti_scene` jika belum di Ruang Tamu, lalu memutar `dialog_bertiga.dtl` dan mencetak `"4A selesai, lanjut ke 4B"` setelah selesai. Ditambah `is_busy()` untuk mengunci gerak & interaksi selama Dialogic/ketukan aktif.
+  - `script/act1/door_navigator.gd` & `script/player.gd`: `DoorNavigator.is_busy()` mendelegasikan ke `Act1Progress.is_busy()`, dan `player.gd` mengunci gerak saat `dialog_lock_move and Act1Progress.is_busy()`.
+  - **Hasil uji runtime (0 error game):** Kedua urutan (`Kamar → Ruang Kerja → Ruang Tamu` & `Kamar → Ruang Tamu → Ruang Kerja`) lulus — ketukan hanya aktif setelah interaksi ruangan ke-2 ditutup dan hanya 1x (diuji ulang TV setelahnya tidak memicu lagi), transisi otomatis ke Ruang Tamu berjalan mulus tanpa memutar ulang `ruang_tamu_masuk.dtl`, player terkunci penuh saat dialog & bergerak lagi setelah selesai.
+- Langkah berikutnya: Tahap 4B (`mulai_loop_berikutnya()`, `transisi_loop.dtl`, `monolog_kamar.dtl`, dan Loop 2 di `kamar.gd`).

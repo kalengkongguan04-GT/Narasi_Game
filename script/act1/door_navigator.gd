@@ -19,7 +19,7 @@ const DOOR_TARGETS := {
 
 
 static func is_busy() -> bool:
-	return AnimasiUi.is_transitioning or Dialogic.current_timeline != null
+	return Act1Progress.is_busy()
 
 
 static func start_door_dialog(timeline_path: String) -> void:

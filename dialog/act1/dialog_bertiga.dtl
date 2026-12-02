@@ -1,0 +1,24 @@
+if {loop} == 1:
+	(Tok tok tok.)
+	MC: Siapa yang datang jam segini?
+	(MC membuka pintu. Di baliknya berdiri seorang wanita dan seorang anak berseragam sekolah yang membawa map rapor.)
+	MC: ...Kamu.
+	MC: Aku hampir lupa suaramu.
+	Istri: Kenapa berdiri di situ saja? Kami pulang.
+	Anak: Ayah! Ayah lihat rapor aku! Nilai matematikaku naik!
+	MC: Coba Ayah lihat.
+	(MC membuka rapor.)
+	MC: Delapan puluh lima... hebat sekali. Kamu belajar keras, ya.
+	Anak: Kata Ibu, kalau naik aku boleh minta es krim.
+	Istri: Jangan dimanjakan terus.
+	MC: Hari ini boleh.
+	Istri: Tumben. Biasanya kamu bahkan tidak menoleh.
+	MC: Aku cuma... senang kalian pulang.
+	Istri: Kamu pucat sekali. Sudah makan? Tadi aku masak sup kesukaanmu sebelum berangkat.
+	MC: Sup itu... sudah lama sekali aku tidak memakannya.
+	Istri: Lama? Kemarin kamu makan juga, kan.
+	[signal arg="glitch_kecil"]
+	MC: ...Iya. Mungkin aku cuma ngelantur.
+	Istri: Istirahat saja dulu. Kamu kelihatan capek.
+	Anak: Ayah jangan lupa janji es krimnya!
+	MC: Tidak akan lupa.
