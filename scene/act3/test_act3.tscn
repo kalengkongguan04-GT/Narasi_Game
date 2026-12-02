@@ -1,0 +1,61 @@
+[gd_scene format=3 uid="uid://dnllqijyvklv2"]
+
+[ext_resource type="Script" path="res://script/act3/test_act3.gd" id="1_eigbl"]
+
+[node name="TestAct3" type="Control" unique_id=1595686969]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_eigbl")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1435705089]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="PanelContainer" type="PanelContainer" parent="CenterContainer" unique_id=1892331703]
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CenterContainer/PanelContainer" unique_id=757337082]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CenterContainer/PanelContainer/MarginContainer" unique_id=361342926]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1245881356]
+layout_mode = 2
+text = "Uji Mandiri Act 3 (Jalur C)"
+horizontal_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1057558797]
+custom_minimum_size = Vector2(640, 48)
+layout_mode = 2
+text = "Memeriksa prasyarat..."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BtnPasrah" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1398465340]
+custom_minimum_size = Vector2(640, 48)
+layout_mode = 2
+text = "1. pasrah -> Ending 2"
+
+[node name="BtnHakimJujurJujur" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1894776335]
+custom_minimum_size = Vector2(640, 48)
+layout_mode = 2
+text = "2. hakim + jujur + jujur -> Ending 1"
+
+[node name="BtnHakimJujurMembela" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=986262446]
+custom_minimum_size = Vector2(640, 48)
+layout_mode = 2
+text = "3. hakim + jujur + membela -> Ending 3"
+
+[node name="BtnHakimMembelaMembela" type="Button" parent="CenterContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=639096618]
+custom_minimum_size = Vector2(640, 48)
+layout_mode = 2
+text = "4. hakim + membela + membela -> Ending 3"
