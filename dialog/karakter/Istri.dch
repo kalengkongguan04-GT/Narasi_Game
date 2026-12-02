@@ -10,12 +10,22 @@
 "style": "custom_style_dialog",
 "suffix": ""
 },
-&"default_portrait": "",
+&"default_portrait": "pose_default",
 &"description": "",
-&"display_name": "Istri",
+&"display_name": "Risa",
 &"mirror": false,
-&"nicknames": ["Istri"],
-&"offset": Vector2(0, 0),
-&"portraits": {},
-&"scale": 1.0
+&"nicknames": ["Istri", "Risa"],
+&"offset": Vector2(0, -305),
+&"portraits": {
+"pose_default": {
+"export_overrides": {
+"image": "\"res://NPC/istri_dialog_pose.png\""
+},
+"mirror": false,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+&"scale": 0.5
 }

@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dfn6yhjhftn6u" path="res://assets/room/Pintu.PNG" id="3_7ugm1"]
 [ext_resource type="Texture2D" uid="uid://cawolc4f41bx3" path="res://assets/room/ruang_kerja/meja.png" id="3_txtkx"]
 [ext_resource type="Texture2D" uid="uid://ewfvhg1cidhb" path="res://assets/room/ruang_kerja/Kalender.png" id="6_acwpq"]
+[ext_resource type="Texture2D" uid="uid://dddsyg718o41s" path="res://player/Idle-Sheet.png" id="7_npc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pie5w"]
 size = Vector2(680, 67)
@@ -24,6 +25,9 @@ size = Vector2(100, 20)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rsg1y"]
 size = Vector2(100, 60)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_lemari"]
+size = Vector2(64, 100)
 
 [node name="ruang_kerja" type="Node2D" unique_id=1507790933]
 script = ExtResource("1_rsg1y")
@@ -129,6 +133,49 @@ offset_top = -64.0
 offset_right = 96.0
 offset_bottom = -41.0
 text = "[E]"
+
+[node name="lemari" type="Node2D" parent="." unique_id=1842920010]
+position = Vector2(1200, 700)
+
+[node name="Body" type="ColorRect" parent="lemari" unique_id=1842920011]
+offset_left = -24.0
+offset_top = -55.0
+offset_right = 24.0
+offset_bottom = 72.0
+color = Color(0.36, 0.24, 0.16, 1)
+
+[node name="GarisTengah" type="ColorRect" parent="lemari" unique_id=1842920012]
+offset_left = -1.0
+offset_top = -51.0
+offset_right = 1.0
+offset_bottom = 68.0
+color = Color(0.22, 0.14, 0.09, 1)
+
+[node name="Area2D" type="Area2D" parent="lemari" unique_id=1842920013]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lemari/Area2D" unique_id=1842920014]
+shape = SubResource("RectangleShape2D_lemari")
+
+[node name="Label" type="Label" parent="lemari" unique_id=1842920015]
+visible = false
+offset_left = -10.0
+offset_top = -82.0
+offset_right = 12.0
+offset_bottom = -59.0
+text = "[E]"
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1842920020]
+
+[node name="MCMasaLalu" type="Sprite2D" parent="NPCs" unique_id=1842920021]
+visible = false
+modulate = Color(0.7, 0.75, 0.85, 0.92)
+texture_filter = 1
+position = Vector2(1041, 723)
+scale = Vector2(3, 3)
+texture = ExtResource("7_npc")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
 
 [connection signal="body_entered" from="Pintu/Area2D" to="." method="_on_area_2d_body_entered_pintu"]
 [connection signal="body_exited" from="Pintu/Area2D" to="." method="_on_area_2d_body_exited_pintu"]

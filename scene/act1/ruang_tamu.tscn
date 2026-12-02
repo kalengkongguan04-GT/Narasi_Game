@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://j8juycemfy3n" path="res://assets/room/kamar/dinding.png" id="2_voqif"]
 [ext_resource type="Texture2D" uid="uid://dfn6yhjhftn6u" path="res://assets/room/Pintu.PNG" id="3_4o0tk"]
 [ext_resource type="PackedScene" uid="uid://1j34ppc8w0fw" path="res://scene/Player.tscn" id="4_y3k1n"]
+[ext_resource type="Texture2D" uid="uid://dddsyg718o41s" path="res://player/Idle-Sheet.png" id="5_npc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5y0wh"]
 size = Vector2(680, 67)
@@ -22,6 +23,9 @@ size = Vector2(110, 80)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_voqif"]
 size = Vector2(68, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jam"]
+size = Vector2(64, 130)
 
 [node name="ruang_tamu" type="Node2D" unique_id=584846202]
 script = ExtResource("1_os0bi")
@@ -139,6 +143,97 @@ offset_top = -91.0
 offset_right = -9.0
 offset_bottom = -68.0
 text = "[E]"
+
+[node name="jam_dinding" type="Node2D" parent="." unique_id=1842930010]
+position = Vector2(855, 625)
+
+[node name="Bingkai" type="ColorRect" parent="jam_dinding" unique_id=1842930011]
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
+color = Color(0.25, 0.2, 0.15, 1)
+
+[node name="Wajah" type="ColorRect" parent="jam_dinding" unique_id=1842930012]
+offset_left = -13.0
+offset_top = -13.0
+offset_right = 13.0
+offset_bottom = 13.0
+color = Color(0.88, 0.86, 0.8, 1)
+
+[node name="Jarum" type="ColorRect" parent="jam_dinding" unique_id=1842930013]
+offset_left = -1.0
+offset_top = -9.0
+offset_right = 1.0
+offset_bottom = 1.0
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="JarumMenit" type="ColorRect" parent="jam_dinding" unique_id=1842930014]
+offset_left = -1.0
+offset_top = -1.0
+offset_right = 8.0
+offset_bottom = 1.0
+color = Color(0.1, 0.1, 0.1, 1)
+
+[node name="Area2D" type="Area2D" parent="jam_dinding" unique_id=1842930015]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="jam_dinding/Area2D" unique_id=1842930016]
+position = Vector2(0, 55)
+shape = SubResource("RectangleShape2D_jam")
+
+[node name="Label" type="Label" parent="jam_dinding" unique_id=1842930017]
+visible = false
+offset_left = -10.0
+offset_top = -44.0
+offset_right = 12.0
+offset_bottom = -21.0
+text = "[E]"
+
+[node name="NPCs" type="Node2D" parent="." unique_id=1842930020]
+
+[node name="Risa" type="Sprite2D" parent="NPCs" unique_id=1842930021]
+visible = false
+modulate = Color(1, 0.72, 0.85, 1)
+texture_filter = 1
+position = Vector2(1110, 723)
+scale = Vector2(3, 3)
+texture = ExtResource("5_npc")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Ridi" type="Sprite2D" parent="NPCs" unique_id=1842930022]
+visible = false
+modulate = Color(0.65, 0.9, 1, 1)
+texture_filter = 1
+position = Vector2(1055, 736)
+scale = Vector2(2.2, 2.2)
+texture = ExtResource("5_npc")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="Tamu" type="Sprite2D" parent="NPCs" unique_id=1842930023]
+visible = false
+modulate = Color(0.75, 0.75, 0.7, 1)
+texture_filter = 1
+position = Vector2(1135, 723)
+scale = Vector2(3, 3)
+texture = ExtResource("5_npc")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
+
+[node name="DarkMC" type="Sprite2D" parent="NPCs" unique_id=1842930024]
+visible = false
+modulate = Color(0.22, 0.1, 0.3, 1)
+texture_filter = 1
+position = Vector2(1090, 723)
+scale = Vector2(3, 3)
+texture = ExtResource("5_npc")
+flip_h = true
+region_enabled = true
+region_rect = Rect2(0, 0, 32, 32)
 
 [connection signal="body_entered" from="Pintu/Area2D" to="." method="_on_area_2d_body_entered_pintu"]
 [connection signal="body_exited" from="Pintu/Area2D" to="." method="_on_area_2d_body_exited_pintu"]

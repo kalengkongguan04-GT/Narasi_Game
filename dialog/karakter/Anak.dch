@@ -12,9 +12,9 @@
 },
 &"default_portrait": "pose",
 &"description": "",
-&"display_name": "Anak",
+&"display_name": "Ridi",
 &"mirror": false,
-&"nicknames": ["Anak"],
+&"nicknames": ["Anak", "Ridi"],
 &"offset": Vector2(0, -300),
 &"portraits": {
 "pose": {
