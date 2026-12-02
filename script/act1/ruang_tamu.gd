@@ -21,8 +21,9 @@ func _ready() -> void:
 	if not Act1Progress.is_act1():
 		return
 
+	var current_loop := int(Dialogic.VAR.get_variable("loop", 1))
 	var sudah_tamu := bool(Dialogic.VAR.get_variable("sudah_ruang_tamu", false))
-	if not sudah_tamu:
+	if current_loop <= 2 and not sudah_tamu:
 		while not Act1Progress.is_dialogic_idle():
 			await get_tree().process_frame
 		if is_inside_tree():
@@ -47,8 +48,12 @@ func _process(_delta: float) -> void:
 func _on_dialogic_signal(argument: Variant) -> void:
 	if not Act1Progress.is_act1():
 		return
-	if str(argument) == "cek_ketukan":
+	var sig := str(argument)
+	if sig == "cek_ketukan":
 		Act1Progress.cek_ketukan()
+	elif sig == "akhir_act1_selesai":
+		Act1Progress.reset_progress()
+		AnimasiUi.ganti_scene("res://scene/mainmenu.tscn")
 	else:
 		DoorNavigator.handle_signal(argument)
 

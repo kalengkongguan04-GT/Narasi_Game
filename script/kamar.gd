@@ -2,6 +2,8 @@ extends Node2D
 
 const TIMELINE_BANGUN := "res://dialog/act1/kamar_pilihan.dtl"
 const TIMELINE_BANGUN_LOOP2 := "res://dialog/act1/bangun_loop2.dtl"
+const TIMELINE_BANGUN_LOOP3 := "res://dialog/act1/bangun_loop3.dtl"
+const TIMELINE_BANGUN_LOOP4 := "res://dialog/act1/bangun_loop4.dtl"
 const TIMELINE_ENDING_TIDUR := "res://dialog/act1/ending_tidur.dtl"
 
 
@@ -19,6 +21,8 @@ func _ready() -> void:
 		return
 	elif Act1Progress.sedang_monolog_kamar:
 		Act1Progress.sedang_monolog_kamar = false
+	elif Act1Progress.sedang_kabur_reload:
+		Act1Progress.sedang_kabur_reload = false
 	else:
 		var is_awal_loop := Act1Progress.awal_loop
 		Act1Progress.awal_loop = false
@@ -26,7 +30,11 @@ func _ready() -> void:
 		if is_inside_tree():
 			if is_awal_loop:
 				var current_loop := int(Dialogic.VAR.get_variable("loop", 1))
-				if current_loop == 2:
+				if current_loop == 4:
+					Dialogic.start(TIMELINE_BANGUN_LOOP4)
+				elif current_loop == 3:
+					Act1Progress.mulai_loop3_kamar(TIMELINE_BANGUN_LOOP3)
+				elif current_loop == 2:
 					Dialogic.start(TIMELINE_BANGUN_LOOP2)
 				elif current_loop == 1:
 					Dialogic.start(TIMELINE_BANGUN)

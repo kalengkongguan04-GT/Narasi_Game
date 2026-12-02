@@ -1,20 +1,20 @@
 # Kunci Jalur A
 Status: SELESAI
-Sedang mengerjakan: A-1 (variabel Dialogic baru, karakter DarkMC & Tamu, guard babak == 1)
+Sedang mengerjakan: -
 File yang disentuh:
-- dialog/karakter/DarkMC.dch (baru)
-- dialog/karakter/Tamu.dch (baru)
-- project.godot
+- dialog/act1/dialog_bertiga.dtl
+- dialog/act1/komputer.dtl
+- dialog/act1/monolog_kamar.dtl
+- dialog/act1/bangun_loop3.dtl (+ .uid)
+- dialog/act1/bangun_loop4.dtl (+ .uid)
+- dialog/act1/kabur.dtl (+ .uid)
+- dialog/act1/akhir_act1.dtl (+ .uid)
 - script/act1/act1_progress.gd
-- script/act1/door_navigator.gd
-- script/act1/ruang_tamu.gd
 - script/kamar.gd
-- script/ruang_kerja.gd
 - script/pintu.gd
-- script/player.gd
-- script/foto_keluarga.gd
-- script/jendela.gd
-- script/cermin.gd
+- script/ruang_kerja.gd
+- script/act1/ruang_tamu.gd
+- project.godot
 - CATATAN_PROYEK.md
 - kunci/A.md
-Terakhir diperbarui: 2026-12-02 18:26
+Terakhir diperbarui: 2026-12-02 20:59 WIB

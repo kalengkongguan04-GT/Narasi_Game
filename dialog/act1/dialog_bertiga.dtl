@@ -23,3 +23,46 @@ if {loop} == 1:
 	MC: Iya. Aku ke kamar dulu.
 	Anak: Ayah jangan lupa janji es krimnya!
 	MC: Tidak akan lupa.
+elif {loop} == 2:
+	(Ketukan yang sama. Waktu yang sama.)
+	MC: Ini bukan mimpi biasa. Semuanya persis sama.
+	Istri: Kenapa berdiri di situ saja? Kami pulang.
+	Anak: Ayah! Ayah lihat rapor aku! Nilai matematikaku naik!
+	MC: Delapan puluh lima.
+	Istri: Kok kamu tahu?
+	MC: ...Tebakan.
+	Istri: Kamu pucat sekali. Sudah makan? Tadi aku masak sup kesukaanmu.
+	MC: Sup. Iya... aku tahu.
+	Istri: Istirahat saja dulu. Kamu kelihatan capek.
+	MC: Iya. Aku ke kamar dulu.
+	Anak: Ayah jangan lupa janji es krimnya!
+	MC: Tidak akan lupa.
+	(Mereka tidak sadar. Hanya aku yang ingat.)
+elif {loop} == 3:
+	(Tok tok tok.)
+	Istri: Kenapa berdiri di situ saja? Kami pulang.
+	Anak: Ayah! Ayah lihat rapor aku! Nilai matematikaku naik!
+	MC: Coba Ayah lihat.
+	(MC membuka rapor.)
+	MC: Delapan puluh lima... hebat sekali. Kamu belajar keras, ya.
+	Anak: Kata Ibu, kalau naik aku boleh minta es krim.
+	Istri: Jangan dimanjakan terus.
+	MC: Hari ini boleh.
+	MC: Tunggu. Kalian pernah merasa hari ini sudah pernah terjadi?
+	Istri: Maksudmu apa? Kamu aneh sekali hari ini.
+	MC: Ada yang janggal. Apa ada sesuatu yang kamu lihat atau dengar hari ini?
+	Istri: Tidak ada. Paling kamu kecapekan. Biasanya kalau ada yang mengganggu pikiranmu, kamu mengurung diri di ruang kerja.
+	MC: Ruang kerja...
+	(MC memutuskan menyelidiki ruang kerja.)
+elif {loop} == 4:
+	Istri: Kenapa berdiri di situ saja? Kami pulang.
+	Anak: Ayah! Ayah lihat rapor aku! Nilai matematikaku naik!
+	MC: Cukup!
+	[signal arg="glitch_sedang"]
+	MC: Aku sudah lihat itu! Berkali-kali!
+	Anak: Ayah...?
+	Istri: Kamu kenapa? Jangan membentak anak.
+	MC: Kalian tidak mengerti! Aku baru saja dipecat! Kalian tahu apa soal tekananku?!
+	Istri: Kami cuma ingin kamu ada untuk kami.
+	MC: Pergi saja sana! Aku tidak peduli!
+	(Anak menangis. Istri memeluknya dan menatap MC dengan mata basah.)

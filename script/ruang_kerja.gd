@@ -54,8 +54,11 @@ func _process(_delta: float) -> void:
 func _on_dialogic_signal(argument: Variant) -> void:
 	if not Act1Progress.is_act1():
 		return
-	if str(argument) == "cek_ketukan":
+	var sig := str(argument)
+	if sig == "cek_ketukan":
 		Act1Progress.cek_ketukan()
+	elif sig == "komputer_loop3_selesai":
+		Act1Progress.jalankan_monolog_kamar_loop3()
 	else:
 		DoorNavigator.handle_signal(argument)
 

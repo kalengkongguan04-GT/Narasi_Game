@@ -14,3 +14,15 @@ elif {loop} == 2:
 	MC: Kalau aku tidur lagi... apakah semuanya mulai dari awal?
 	leave MC
 	(MC berbaring dan memejamkan mata.)
+elif {loop} == 3:
+	join MC right
+	MC: Aku tidak akan tidur. Kalau aku tetap terjaga, mungkin perulangan ini putus.
+	leave MC
+	(Malam tiba. Istri masuk ke kamar.)
+	Istri: Aku tidur dulu, ya. Kamu juga istirahat.
+	(Istri tertidur. MC berdiri menunggu pagi.)
+	join MC right
+	MC: Tidak akan tidur... tidak akan...
+	[signal arg="glitch_besar"]
+	leave MC
+	(Hari yang sama berulang, lagi, lagi, lagi... layar pecah.)

@@ -94,7 +94,7 @@ Catatan:
 - [x] Sistem pintu langsung via Choice Dialogic + Signal (`DoorNavigator`, tanpa lewat `Room_2.tscn`)
 - [~] Scene Kamar, Ruang Kerja, Ruang Tamu (`kamar.tscn`, `ruang_kerja.tscn` + Komputer placeholder, dan `scene/act1/ruang_tamu.tscn` + TV placeholder sudah ada & bisa diinteraksi)
 - [x] Timeline Loop 1 (`kamar_pilihan.dtl`, `pintu_kamar.dtl`, `pintu_ruang_kerja.dtl`, `pintu_ruang_tamu.dtl`, `ruang_kerja_masuk.dtl`, `komputer.dtl`, `kalender.dtl`, `ruang_tamu_masuk.dtl`, `tv.dtl`, ketukan pintu & `dialog_bertiga.dtl`, `monolog_kamar.dtl`, dan `transisi_loop.dtl` sudah dibuat & dites sampai Loop 2)
-- [~] Timeline Loop 2, 3, 4 (bangun Loop 2 `bangun_loop2.dtl` & `monolog_kamar.dtl` cabang Loop 2 sudah dibuat & dites; `dialog_bertiga` Loop 2 serta Loop 3–4 belum)
+- [x] Timeline Loop 2, 3, 4 (`bangun_loop2.dtl`, `bangun_loop3.dtl`, `bangun_loop4.dtl`, `kabur.dtl`, `akhir_act1.dtl`, `komputer.dtl` Loop 3, serta `dialog_bertiga.dtl` & `monolog_kamar.dtl` Loop 2–4 sudah dibuat & dites sampai kembali ke main menu)
 - [ ] Cutscene 1 sampai 5 (placeholder)
 - [x] Ending rahasia Tidur (`kamar_pilihan.dtl` + `ending_tidur.dtl` + `kamar.gd`, sudah dites Tidur 1–3 sampai kembali ke main menu)
 
@@ -157,4 +157,9 @@ Catatan:
   - Variabel baru di `project.godot` (`dialogic/variables`): `babak=1.0`, `hasil_turning_point=""`, `jawaban_istri=""`, `jawaban_anak=""`, `ending_akhir=""` (direset juga oleh `Dialogic.VAR.reset()` & `Act1Progress.reset_progress()`).
   - Guard `Act1Progress.is_act1()` (`babak == 1`) dipasang di `act1_progress.gd`, `door_navigator.gd`, `kamar.gd`, `ruang_kerja.gd`, `ruang_tamu.gd`, `pintu.gd`, `player.gd`, `foto_keluarga.gd`, `jendela.gd`, dan `cermin.gd`.
   - **Uji runtime (0 error game):** New Game → Kamar → Tidur 1–3 → Ending Rahasia → Main Menu berjalan normal dengan seluruh 11 variabel ter-reset.
-- Langkah berikutnya: commit perubahan A-1, lalu lanjut ke **4C** (Loop 2–4 Act 1) sebelum **A-2**.
+- **Progres Tahap 4C (Konten Loop 2, 3, 4 — selesai & dites):**
+  - Timeline baru di `dialog/act1/`: `bangun_loop3.dtl`, `bangun_loop4.dtl`, `kabur.dtl`, `akhir_act1.dtl`.
+  - Timeline diubah: `dialog/act1/dialog_bertiga.dtl` (cabang `{loop} == 2`, `3`, `4`), `dialog/act1/komputer.dtl` (cabang `{loop} == 3` + `[signal arg="komputer_loop3_selesai"]`, isi Loop 1–2 utuh), `dialog/act1/monolog_kamar.dtl` (cabang `{loop} == 3` + `[signal arg="glitch_besar"]`).
+  - Script diubah: `script/act1/act1_progress.gd` (`mulai_loop3_kamar`, `jalankan_monolog_kamar_loop3`, `jalankan_kabur_loop4`, `AKHIR_ACT1_TIMELINE`), `script/kamar.gd`, `script/pintu.gd`, `script/ruang_kerja.gd`, `script/act1/ruang_tamu.gd`.
+  - **Uji runtime (0 error game):** Alur penuh `Mainmenu → New Game → Loop 1 → Loop 2 → Loop 3 → Loop 4 (kabur → reload kamar tanpa naik loop → dialog_bertiga Loop 4 → Akhir Act 1 / Bersambung... → reset ke Mainmenu)` lulus (`loop=1,2,3,4` terverifikasi, tanpa pilihan Tidur di Loop 3–4, gerak terkunci saat dialog, tanpa penanda sisa antar loop); main ke-2 dari menu + siklus Tidur 1–3 & Ending Rahasia Tidur lulus.
+- Langkah berikutnya: commit 4C, lalu lanjut ke **A-2** (hubungkan akhir Loop 4 ke `Act2Manager.mulai()`).

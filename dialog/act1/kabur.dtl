@@ -1,0 +1,6 @@
+(MC membuka pintu dan berlari keluar.)
+[signal arg="glitch_sedang"]
+(Dan ia terbangun lagi di kamar yang sama.)
+join MC right
+MC: ...Kamar yang sama. Tidak ada jalan keluar.
+leave MC
