@@ -1,8 +1,0 @@
-DarkMC: Kamu sudah melihat semuanya.
-DarkMC: Sekarang jawab. Apa yang akan kamu lakukan dengan semua ini?
-- Aku siap dihakimi.
-	set {hasil_turning_point} = "hakim"
-	DarkMC: Baik. Ikut aku.
-- Aku menyesal. Memang seharusnya begini.
-	set {hasil_turning_point} = "pasrah"
-	DarkMC: Menyesal tanpa memperbaiki bukanlah jawaban.

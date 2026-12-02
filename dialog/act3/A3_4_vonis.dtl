@@ -1,0 +1,10 @@
+[background arg="#ffffffff" fade="0.0" wait="false"]
+[signal arg="glitch_kecil"]
+[signal arg="sfx_glitch"]
+[signal arg="bgm_sunyi"]
+(Ruangan putih bergetar dan memudar perlahan, memunculkan suara samar ruang rawat inap rumah sakit.)
+if {ending_akhir} == "ending1":
+	DarkMC: Akhirnya kau berhenti bersembunyi di balik kata 'keadaan' dan 'takdir'. Kau siap menanggungnya dengan penuh kesadaran. Bangunlah, Andi... Ridi masih menunggumu.
+else:
+	DarkMC: Kau terdengar sudah berdamai... padahal di balik kata 'takdir', kau masih melepaskan tanggung jawabmu sendiri pada waktu. Pintu keluar tetap terbuka untukmu, namun rasa mengganjal itu tidak akan pernah benar-benar pergi.
+[background arg="#000000ff" fade="1.5" wait="true"]

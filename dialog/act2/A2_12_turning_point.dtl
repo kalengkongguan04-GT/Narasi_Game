@@ -1,0 +1,9 @@
+DarkMC: Sekarang kau sudah melihat semuanya, bukan? Amarahmu. Penolakanmu. Kematiannya. Dan tangisan anakmu yang kau abaikan.
+MC: Hentikan... Aku tahu aku salah. Aku tidak pantas dimaafkan...
+DarkMC: Kata maaf yang diucapkan pada kehampaan tidak mengubah apa pun. Katakan padaku sekarang\: apa yang akan kau lakukan dengan seluruh ingatan dan kesalahanmu ini?
+- Hadapi penghakimanmu. Aku ingin mengakui semuanya.
+	set {hasil_turning_point} = "hakim"
+	DarkMC: Baik. Jika kau benar-benar berani menatap dirimu sendiri tanpa bersembunyi, masuklah ke ruang putih itu.
+- Aku menyerah. Biarkan aku menanggung ini dan menerima kenyataan bahwa aku memang gagal.
+	set {hasil_turning_point} = "pasrah"
+	DarkMC: Jadi kau memilih pasrah tanpa pernah mencoba memperbaiki atau memahami apa pun... Penyesalan kosong seperti itu bukanlah jawaban.

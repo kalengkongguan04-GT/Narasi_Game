@@ -1,0 +1,33 @@
+[background arg="#ffffffff" fade="0.0" wait="false"]
+DarkMC: Tekanan PHK membuatmu meledak di rumah hingga Ridi menangis dan Risa harus menenangkannya sendirian. Jika kau bisa kembali ke hari itu, apa yang sebenarnya ingin kau lakukan?
+- Menahan amarahku dan memilih diam di kamar.
+	MC: Seharusnya aku mengunci mulutku dan tidak bicara apa-apa pada mereka hari itu.
+	DarkMC: Hanya diam? Kau kira dinding kamar dan sikap dingin tidak melukai mereka dengan cara yang sama?
+- Menceritakan beban PHK-ku agar mereka mengerti posisiku.
+	MC: Seharusnya aku jujur saja soal tekanan PHK itu supaya mereka paham kenapa aku sekacau itu.
+	DarkMC: Atau kau hanya ingin membuat mereka memaklumi amarahmu agar beban rasa bersalahmu terasa lebih ringan?
+DarkMC: Pagi itu Risa bertanya apakah kau mau mengantarnya keluar, dan kau menolaknya. Malamnya ia meninggal dalam kecelakaan mobil. Dari semua itu, hal apa yang paling menghantuimu?
+- Seandainya aku mengantarnya pagi itu, mungkin ia masih hidup.
+	MC: Andai aku tidak menolak permintaannya, kecelakaan itu mungkin tidak pernah menimpanya sendirian.
+	DarkMC: Kau menyesali kematiannya... atau kau baru sadar betapa dinginnya dirimu saat ia masih berdiri di depanmu?
+- Aku menyesal tidak pernah benar-benar mendengarkannya sebelum hari itu.
+	MC: Penyesalanku bukan cuma pagi itu, tapi bertahun-tahun sikap acuhku yang selalu mengabaikannya.
+	DarkMC: Kata-kata yang terdengar bijak—sayangnya baru muncul setelah semuanya tidak bisa diulang.
+DarkMC: Saat kabar kematian Risa datang, kau mengurung diri di kamar dan membiarkan Ridi kecil menangis sendirian di ruang tamu—mengulang dinginnya ayahmu dulu padamu. Mengapa kau membiarkan itu terjadi?
+- Aku takut menghadapi Ridi karena aku merasa gagal sebagai seorang ayah.
+	MC: Menatap wajahnya yang mencari ibunya membuatku hancur. Aku tidak sanggup melihatnya.
+	DarkMC: Karena rasa takutmu sendiri, kau membiarkan anakmu kehilangan ibu sekaligus ayahnya di hari yang sama.
+- Aku sendiri tidak pernah diajari cara bertahan saat keluarga hancur.
+	MC: Sejak kecil aku hanya melihat sikap dingin ayahku. Aku tidak tahu bagaimana seharusnya bersikap saat dunia runtuh.
+	DarkMC: Dan ketidaktahuan itu akhirnya kau wariskan utuh kepada anakmu sendiri.
+DarkMC: Semua ingatanmu sudah kembali, dan waktu di dunia nyata hampir habis. Sebelum ruang putih ini runtuh, katakan dengan jujur\: jika kau terbangun nanti, bagaimana kau akan memandang seluruh masa lalu ini?
+- Aku akan memikul seluruh kesalahanku tanpa mencari alasan lagi, dan mulai hadir untuk Ridi dari nol.
+	set {ending_akhir} = "ending1"
+	set {jawaban_anak} = "jujur"
+	set {jawaban_istri} = "jujur"
+	MC: Aku tidak bisa menghapus luka yang sudah kubuat, dan aku tidak akan membenarkan diriku lagi. Aku hanya ingin bangun, mengakui semuanya, dan benar-benar ada untuk Ridi.
+- Aku menerima semuanya sebagai takdir yang menyakitkan, dan berharap waktu bisa menyembuhkannya.
+	set {ending_akhir} = "ending3"
+	set {jawaban_anak} = "membela"
+	set {jawaban_istri} = "membela"
+	MC: Semua sudah terjadi dan tidak bisa diubah. Aku hanya bisa menerima kenyataan pahit ini sebagai jalan hidupku, lalu membiarkan waktu perlahan meredakannya.

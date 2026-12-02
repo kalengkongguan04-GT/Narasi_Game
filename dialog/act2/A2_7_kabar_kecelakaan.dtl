@@ -1,0 +1,6 @@
+[signal arg="sfx_ketukan"]
+(Malam hari di ruang tamu. Terdengar ketukan pintu. Seorang Tamu berdiri di ambang pintu dengan wajah panik.)
+Tamu: Permisi, Pak... Maaf mengganggu malam ini. Saya harus menyampaikan kabar buruk... Baru saja istri bapak mengalami kecelakaan mobil dan sekarang langsung dilarikan ke rumah sakit.
+(MC Masa Lalu membeku di tempat, tidak mampu berkata-kata)\: "..."
+[signal arg="glitch_sedang"]
+[signal arg="sfx_glitch"]

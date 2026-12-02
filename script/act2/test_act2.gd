@@ -1,5 +1,5 @@
 extends Node2D
-## Scene tes untuk menjalankan Act 2 secara terisolasi setelah A-1 siap.
+## Scene tes untuk menjalankan Act 2 (A2.1 - A2.12) secara terisolasi.
 
 
 func _ready() -> void:
@@ -12,7 +12,7 @@ func _ready() -> void:
 			missing.append("karakter '%s'" % char_path)
 
 	if not missing.is_empty():
-		push_warning("Tes Act 2 ditunda - syarat A-1 belum terdaftar: " + ", ".join(missing))
+		push_warning("Tes Act 2 ditunda - syarat belum terdaftar: " + ", ".join(missing))
 		return
 
 	await Act2Manager.mulai()
