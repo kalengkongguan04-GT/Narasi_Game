@@ -27,7 +27,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity += get_gravity() * delta
 		
-	if not can_move or AnimasiUi.is_transitioning or (dialog_lock_move and Act1Progress.is_busy()):
+	if not Act1Progress.is_act1() or not can_move or AnimasiUi.is_transitioning or (dialog_lock_move and Act1Progress.is_busy()):
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 		move_and_slide()
 		if is_on_floor():

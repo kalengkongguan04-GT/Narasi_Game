@@ -89,8 +89,8 @@ Catatan:
 - [x] Glitch pojok per scene (`glitch_pojok.tscn`), kode dibuat
 - [ ] Tes glitch pojok per scene (menu bersih, scene bernode menyala, pindah scene)
 - [ ] Jawab pertanyaan yang masih terbuka di atas
-- [x] Buat karakter (`.dch`) placeholder di `dialog/karakter/`: `MC`, `Istri`, `Anak`
-- [x] Daftarkan 6 variabel Dialogic di `project.godot` (`loop`, `tidur_count`, `sudah_ruang_kerja`, `sudah_ruang_tamu`, `komputer_dibaca`, `kalender_dilihat`)
+- [x] Buat karakter (`.dch`) placeholder di `dialog/karakter/`: `MC`, `Istri`, `Anak`, `DarkMC`, `Tamu`
+- [x] Daftarkan variabel Dialogic di `project.godot` (6 variabel Act 1 + 5 variabel A-1: `babak`, `hasil_turning_point`, `jawaban_istri`, `jawaban_anak`, `ending_akhir`) + guard `babak == 1`
 - [x] Sistem pintu langsung via Choice Dialogic + Signal (`DoorNavigator`, tanpa lewat `Room_2.tscn`)
 - [~] Scene Kamar, Ruang Kerja, Ruang Tamu (`kamar.tscn`, `ruang_kerja.tscn` + Komputer placeholder, dan `scene/act1/ruang_tamu.tscn` + TV placeholder sudah ada & bisa diinteraksi)
 - [x] Timeline Loop 1 (`kamar_pilihan.dtl`, `pintu_kamar.dtl`, `pintu_ruang_kerja.dtl`, `pintu_ruang_tamu.dtl`, `ruang_kerja_masuk.dtl`, `komputer.dtl`, `kalender.dtl`, `ruang_tamu_masuk.dtl`, `tv.dtl`, ketukan pintu & `dialog_bertiga.dtl`, `monolog_kamar.dtl`, dan `transisi_loop.dtl` sudah dibuat & dites sampai Loop 2)
@@ -152,4 +152,9 @@ Catatan:
   - Timeline diubah: `dialog/act1/dialog_bertiga.dtl` (penambahan baris `MC: Iya. Aku ke kamar dulu.` di akhir `{loop} == 1`), `dialog/act1/kamar_pilihan.dtl` (label `pilihan` dan kondisi `[if {loop} <= 2]` pada opsi `Tidur lagi`).
   - Script diubah: `script/act1/act1_progress.gd` (`mulai_loop_berikutnya()`, `reset_progress()`, transisi setelah `dialog_bertiga` di loop 1 & 2 ke `kamar.tscn` + `monolog_kamar.dtl`), `script/kamar.gd` (membedakan awal loop vs reload tidur-ulang + `ending_tidur_selesai` memanggil `Act1Progress.reset_progress()`), `script/mainmenu.gd` (`_start_new_game()` memanggil `Act1Progress.reset_progress()`).
   - **Hasil uji runtime (2 putaran penuh tanpa menutup game, 0 error game):** Putaran 1 (`New Game → Kamar → Mencari tahu → Ruang Kerja → Ruang Tamu → ketukan → dialog_bertiga → monolog_kamar → transisi_loop → Loop 2 di Kamar [loop=2, penanda false, tidur_count=0] → pilihan muncul → Tidur 1–3 → Ending Rahasia → Main Menu`), lalu Putaran 2 (`New Game → Tidur 1 [tidur_count=1] → Mencari tahu → Ruang Tamu → Ruang Kerja → ketukan → dialog_bertiga → monolog_kamar → transisi_loop → Loop 2 di Kamar [loop=2, penanda false, tidur_count=1] → pilihan muncul → Tidur 2–3 → Ending Rahasia → Main Menu`).
-- Langkah berikutnya: isi `dialog_bertiga.dtl` Loop 2, lalu lanjut ke Loop 3 dan Loop 4.
+- **Progres A-1 (Variabel baru, karakter, & guard `babak` — selesai & dites):**
+  - Karakter placeholder baru: `dialog/karakter/DarkMC.dch` (`"Dark MC"`) dan `dialog/karakter/Tamu.dch` (`"Tamu"`), didaftarkan ke `project.godot`.
+  - Variabel baru di `project.godot` (`dialogic/variables`): `babak=1.0`, `hasil_turning_point=""`, `jawaban_istri=""`, `jawaban_anak=""`, `ending_akhir=""` (direset juga oleh `Dialogic.VAR.reset()` & `Act1Progress.reset_progress()`).
+  - Guard `Act1Progress.is_act1()` (`babak == 1`) dipasang di `act1_progress.gd`, `door_navigator.gd`, `kamar.gd`, `ruang_kerja.gd`, `ruang_tamu.gd`, `pintu.gd`, `player.gd`, `foto_keluarga.gd`, `jendela.gd`, dan `cermin.gd`.
+  - **Uji runtime (0 error game):** New Game → Kamar → Tidur 1–3 → Ending Rahasia → Main Menu berjalan normal dengan seluruh 11 variabel ter-reset.
+- Langkah berikutnya: commit perubahan A-1, lalu lanjut ke **4C** (Loop 2–4 Act 1) sebelum **A-2**.

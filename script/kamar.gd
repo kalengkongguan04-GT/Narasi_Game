@@ -15,6 +15,8 @@ func _ready() -> void:
 		if marker:
 			$player.global_position = marker.global_position
 		GameState.target_spawn_marker = ""
+	elif not Act1Progress.is_act1():
+		return
 	elif Act1Progress.sedang_monolog_kamar:
 		Act1Progress.sedang_monolog_kamar = false
 	else:
@@ -45,6 +47,8 @@ func _exit_tree() -> void:
 
 
 func _on_dialogic_signal(argument: Variant) -> void:
+	if not Act1Progress.is_act1():
+		return
 	match str(argument):
 		"tidur_ulang":
 			Act1Progress.awal_loop = false

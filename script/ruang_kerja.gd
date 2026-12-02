@@ -22,6 +22,9 @@ func _ready() -> void:
 	if not Dialogic.signal_event.is_connected(_on_dialogic_signal):
 		Dialogic.signal_event.connect(_on_dialogic_signal)
 
+	if not Act1Progress.is_act1():
+		return
+
 	var komputer_dibaca := bool(Dialogic.VAR.get_variable("komputer_dibaca", false))
 	var kalender_dilihat := bool(Dialogic.VAR.get_variable("kalender_dilihat", false))
 	if not komputer_dibaca and not kalender_dilihat:
@@ -37,7 +40,7 @@ func _exit_tree() -> void:
 
 
 func _process(_delta: float) -> void:
-	if DoorNavigator.is_busy():
+	if not Act1Progress.is_act1() or DoorNavigator.is_busy():
 		return
 
 	if has_komputer_dialog and Input.is_action_just_pressed("interact"):
@@ -49,6 +52,8 @@ func _process(_delta: float) -> void:
 
 
 func _on_dialogic_signal(argument: Variant) -> void:
+	if not Act1Progress.is_act1():
+		return
 	if str(argument) == "cek_ketukan":
 		Act1Progress.cek_ketukan()
 	else:
@@ -57,6 +62,8 @@ func _on_dialogic_signal(argument: Variant) -> void:
 
 #============== code node area =====================
 func _on_area_2d_body_entered_kalender(body: Node2D) -> void:
+	if not Act1Progress.is_act1():
+		return
 	if body.is_in_group("player"):
 		has_kalender_dialog = true
 		label_kalender.visible = true
@@ -69,6 +76,8 @@ func _on_area_2d_body_exited_kalender(body: Node2D) -> void:
 
 
 func _on_area_2d_body_entered_komputer(body: Node2D) -> void:
+	if not Act1Progress.is_act1():
+		return
 	if body.is_in_group("player"):
 		has_komputer_dialog = true
 		label_komputer.visible = true
@@ -82,6 +91,8 @@ func _on_area_2d_body_exited_komputer(body: Node2D) -> void:
 
 #============= code node pintu
 func _on_area_2d_body_entered_pintu(body: Node2D) -> void:
+	if not Act1Progress.is_act1():
+		return
 	if body.is_in_group("player"):
 		has_pintu = true
 		label_pintu.visible = true

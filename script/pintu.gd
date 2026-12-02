@@ -18,15 +18,21 @@ func _exit_tree() -> void:
 
 
 func _process(_delta: float) -> void:
+	if not Act1Progress.is_act1() or DoorNavigator.is_busy():
+		return
 	if door_interact and Input.is_action_just_pressed("interact"):
 		DoorNavigator.start_door_dialog(PINTU_TIMELINE)
 
 
 func _on_dialogic_signal(argument: Variant) -> void:
+	if not Act1Progress.is_act1():
+		return
 	DoorNavigator.handle_signal(argument)
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:
+	if not Act1Progress.is_act1():
+		return
 	if body.is_in_group("player"):
 		label.visible = true
 		door_interact = true

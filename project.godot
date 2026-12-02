@@ -30,9 +30,11 @@ _mcp_game_helper="*res://addons/godot_ai/runtime/game_helper.gd"
 
 directories/dch_directory={
 "Anak": "res://dialog/karakter/Anak.dch",
+"DarkMC": "res://dialog/karakter/DarkMC.dch",
 "Istri": "res://dialog/karakter/Istri.dch",
 "MC": "res://dialog/karakter/MC.dch",
 "NPC": "res://dialog/player/NPC.dch",
+"Tamu": "res://dialog/karakter/Tamu.dch",
 "character": "res://dialog/player/character.dch"
 }
 directories/dtl_directory={
@@ -65,6 +67,11 @@ glossary/default_case_sensitive=true
 layout/style_list=["res://assets/dialog_style/custom_style_dialog.tres"]
 layout/default_style="res://assets/dialog_style/custom_style_dialog.tres"
 variables={
+"babak": 1.0,
+"ending_akhir": "",
+"hasil_turning_point": "",
+"jawaban_anak": "",
+"jawaban_istri": "",
 "kalender_dilihat": false,
 "komputer_dibaca": false,
 "loop": 1.0,

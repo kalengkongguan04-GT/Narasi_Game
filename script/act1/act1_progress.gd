@@ -15,8 +15,19 @@ static var sedang_monolog_kamar := false
 static var _sedang_pindah_loop := false
 
 
+static func is_act1() -> bool:
+	if not Dialogic.VAR.has("babak"):
+		return true
+	return int(Dialogic.VAR.get_variable("babak", 1)) == 1
+
+
 static func reset_progress() -> void:
 	Dialogic.VAR.reset()
+	Dialogic.VAR.set_variable("babak", 1)
+	Dialogic.VAR.set_variable("ending_akhir", "")
+	Dialogic.VAR.set_variable("hasil_turning_point", "")
+	Dialogic.VAR.set_variable("jawaban_anak", "")
+	Dialogic.VAR.set_variable("jawaban_istri", "")
 	Dialogic.VAR.set_variable("loop", 1)
 	Dialogic.VAR.set_variable("tidur_count", 0)
 	Dialogic.VAR.set_variable("sudah_ruang_kerja", false)
@@ -44,7 +55,7 @@ static func is_busy() -> bool:
 
 
 static func mulai_loop_berikutnya() -> void:
-	if _sedang_pindah_loop:
+	if not is_act1() or _sedang_pindah_loop:
 		return
 	_sedang_pindah_loop = true
 
@@ -79,6 +90,8 @@ static func mulai_loop_berikutnya() -> void:
 
 
 static func cek_ketukan() -> void:
+	if not is_act1():
+		return
 	var kerja := bool(Dialogic.VAR.get_variable("sudah_ruang_kerja", false))
 	var tamu := bool(Dialogic.VAR.get_variable("sudah_ruang_tamu", false))
 	print("cek_ketukan | sudah_ruang_kerja=%s | sudah_ruang_tamu=%s" % [str(kerja), str(tamu)])

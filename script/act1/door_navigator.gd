@@ -19,7 +19,7 @@ const DOOR_TARGETS := {
 
 
 static func is_busy() -> bool:
-	return Act1Progress.is_busy()
+	return not Act1Progress.is_act1() or Act1Progress.is_busy()
 
 
 static func start_door_dialog(timeline_path: String) -> void:
@@ -29,6 +29,8 @@ static func start_door_dialog(timeline_path: String) -> void:
 
 
 static func handle_signal(argument: Variant) -> void:
+	if not Act1Progress.is_act1():
+		return
 	var key := str(argument)
 	if not DOOR_TARGETS.has(key):
 		return

@@ -18,6 +18,9 @@ func _ready() -> void:
 	if not Dialogic.signal_event.is_connected(_on_dialogic_signal):
 		Dialogic.signal_event.connect(_on_dialogic_signal)
 
+	if not Act1Progress.is_act1():
+		return
+
 	var sudah_tamu := bool(Dialogic.VAR.get_variable("sudah_ruang_tamu", false))
 	if not sudah_tamu:
 		while not Act1Progress.is_dialogic_idle():
@@ -32,7 +35,7 @@ func _exit_tree() -> void:
 
 
 func _process(_delta: float) -> void:
-	if DoorNavigator.is_busy():
+	if not Act1Progress.is_act1() or DoorNavigator.is_busy():
 		return
 
 	if has_tv_dialog and Input.is_action_just_pressed("interact"):
@@ -42,6 +45,8 @@ func _process(_delta: float) -> void:
 
 
 func _on_dialogic_signal(argument: Variant) -> void:
+	if not Act1Progress.is_act1():
+		return
 	if str(argument) == "cek_ketukan":
 		Act1Progress.cek_ketukan()
 	else:
@@ -49,6 +54,8 @@ func _on_dialogic_signal(argument: Variant) -> void:
 
 
 func _on_area_2d_body_entered_pintu(body: Node2D) -> void:
+	if not Act1Progress.is_act1():
+		return
 	if body.is_in_group("player"):
 		has_pintu = true
 		label_pintu.visible = true
@@ -61,6 +68,8 @@ func _on_area_2d_body_exited_pintu(body: Node2D) -> void:
 
 
 func _on_area_2d_body_entered_tv(body: Node2D) -> void:
+	if not Act1Progress.is_act1():
+		return
 	if body.is_in_group("player"):
 		has_tv_dialog = true
 		label_tv.visible = true
