@@ -8,3 +8,5 @@ if {komputer_dibaca} == true and {kalender_dilihat} == true:
 		[signal arg="cek_ketukan"]
 	if {sudah_ruang_tamu} == false:
 		MC: Rasanya masih ada yang belum kulihat. Coba ke ruang tamu.
+else:
+	MC: Komputer di meja kerja juga belum kuperiksa.

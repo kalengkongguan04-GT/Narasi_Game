@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://pkp152h50dxx" path="res://script/act1/ruang_tamu.gd" id="1_os0bi"]
 [ext_resource type="Texture2D" uid="uid://j8juycemfy3n" path="res://assets/room/kamar/dinding.png" id="2_voqif"]
 [ext_resource type="Texture2D" uid="uid://dfn6yhjhftn6u" path="res://assets/room/Pintu.PNG" id="3_4o0tk"]
-[ext_resource type="PackedScene" uid="uid://1j34ppc8w0fw" path="res://scene/player.tscn" id="4_y3k1n"]
+[ext_resource type="PackedScene" uid="uid://1j34ppc8w0fw" path="res://scene/Player.tscn" id="4_y3k1n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5y0wh"]
 size = Vector2(680, 67)
@@ -19,6 +19,9 @@ size = Vector2(68, 128)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_os0bi"]
 size = Vector2(110, 80)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_voqif"]
+size = Vector2(68, 128)
 
 [node name="ruang_tamu" type="Node2D" unique_id=584846202]
 script = ExtResource("1_os0bi")
@@ -84,7 +87,7 @@ theme_override_font_sizes/font_size = 20
 text = "RUANG TAMU (Placeholder)"
 
 [node name="tv" type="Node2D" parent="." unique_id=1379304955]
-position = Vector2(1075, 700)
+position = Vector2(960, 700)
 
 [node name="Frame" type="ColorRect" parent="tv" unique_id=1412206741]
 offset_left = -45.0
@@ -112,7 +115,34 @@ offset_right = -9.0
 offset_bottom = -62.0
 text = "[E]"
 
+[node name="PintuKeluar" type="Node2D" parent="." unique_id=80891694]
+position = Vector2(1215, 708)
+
+[node name="Sprite2D" type="Sprite2D" parent="PintuKeluar" unique_id=757142850]
+position = Vector2(-0.5, 0)
+scale = Vector2(1.9218746, 2.3281252)
+texture = ExtResource("3_4o0tk")
+
+[node name="PintuKeluarMarker" type="Marker2D" parent="PintuKeluar" unique_id=1828872987]
+position = Vector2(0, 17)
+
+[node name="Area2D" type="Area2D" parent="PintuKeluar" unique_id=1658186028]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PintuKeluar/Area2D" unique_id=2034738479]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_voqif")
+
+[node name="Label" type="Label" parent="PintuKeluar" unique_id=2124752437]
+visible = false
+offset_left = -10.0
+offset_top = -91.0
+offset_right = -9.0
+offset_bottom = -68.0
+text = "[E]"
+
 [connection signal="body_entered" from="Pintu/Area2D" to="." method="_on_area_2d_body_entered_pintu"]
 [connection signal="body_exited" from="Pintu/Area2D" to="." method="_on_area_2d_body_exited_pintu"]
 [connection signal="body_entered" from="tv/Area2D" to="." method="_on_area_2d_body_entered_tv"]
 [connection signal="body_exited" from="tv/Area2D" to="." method="_on_area_2d_body_exited_tv"]
+[connection signal="body_entered" from="PintuKeluar/Area2D" to="." method="_on_area_2d_body_entered_pintu_keluar"]
+[connection signal="body_exited" from="PintuKeluar/Area2D" to="." method="_on_area_2d_body_exited_pintu_keluar"]

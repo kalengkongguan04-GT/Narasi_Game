@@ -7,4 +7,9 @@ if {sudah_ruang_tamu} == false:
 	set {sudah_ruang_tamu} = true
 	[signal arg="cek_ketukan"]
 if {sudah_ruang_kerja} == false:
-	MC: Mungkin di ruang kerja aku bisa menemukan sesuatu.
+	if {komputer_dibaca} == true and {kalender_dilihat} == false:
+		MC: Aku belum memeriksa kalender di ruang kerja.
+	elif {komputer_dibaca} == false and {kalender_dilihat} == true:
+		MC: Aku belum memeriksa komputer di ruang kerja.
+	else:
+		MC: Mungkin di ruang kerja aku bisa menemukan sesuatu.

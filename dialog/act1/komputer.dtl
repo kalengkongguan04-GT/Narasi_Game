@@ -17,3 +17,5 @@ else:
 			[signal arg="cek_ketukan"]
 		if {sudah_ruang_tamu} == false:
 			MC: Rasanya masih ada yang belum kulihat. Coba ke ruang tamu.
+	else:
+		MC: Kalender di sebelah sana juga sepertinya perlu kuperiksa.

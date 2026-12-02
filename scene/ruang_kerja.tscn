@@ -82,7 +82,7 @@ text = "[E]"
 position = Vector2(735, 723)
 
 [node name="Meja" type="Sprite2D" parent="." unique_id=1567911740]
-position = Vector2(960, 713)
+position = Vector2(1041, 713)
 scale = Vector2(2, 2)
 texture = ExtResource("3_txtkx")
 
@@ -90,40 +90,44 @@ texture = ExtResource("3_txtkx")
 position = Vector2(1155, 700)
 
 [node name="Sprite2D" type="Sprite2D" parent="kalender" unique_id=1648529842]
+position = Vector2(-291, -3)
 scale = Vector2(0.6, 0.6)
 texture = ExtResource("6_acwpq")
 
 [node name="Area2D" type="Area2D" parent="kalender" unique_id=114440799]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kalender/Area2D" unique_id=1036341689]
+position = Vector2(-290, -1)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="Label" type="Label" parent="kalender" unique_id=1040802603]
-offset_left = -10.0
-offset_top = -45.0
-offset_right = 10.0
-offset_bottom = -22.0
+offset_left = -299.0
+offset_top = -43.0
+offset_right = -279.0
+offset_bottom = -20.0
 text = "[E]"
 
 [node name="komputer" type="Node2D" parent="." unique_id=927345628]
 position = Vector2(952, 700)
 
 [node name="Placeholder" type="ColorRect" parent="komputer" unique_id=1045934818]
-offset_left = -24.0
-offset_top = -18.0
-offset_right = 4.0
+offset_left = 55.0
+offset_top = -11.0
+offset_right = 83.0
+offset_bottom = 7.0
 color = Color(0.45, 0.85, 1, 0.75)
 
 [node name="Area2D" type="Area2D" parent="komputer" unique_id=191636068]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="komputer/Area2D" unique_id=799605004]
+position = Vector2(87, -4)
 shape = SubResource("RectangleShape2D_rsg1y")
 
 [node name="Label" type="Label" parent="komputer" unique_id=464325148]
-offset_left = -10.0
-offset_top = -65.0
-offset_right = -9.0
-offset_bottom = -42.0
+offset_left = 76.0
+offset_top = -64.0
+offset_right = 96.0
+offset_bottom = -41.0
 text = "[E]"
 
 [connection signal="body_entered" from="Pintu/Area2D" to="." method="_on_area_2d_body_entered_pintu"]
