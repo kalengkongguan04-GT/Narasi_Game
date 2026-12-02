@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://cakcbs1j2moyr"]
+
+[ext_resource type="Script" uid="uid://pkp152h50dxx" path="res://script/act1/ruang_tamu.gd" id="1_os0bi"]
+[ext_resource type="Texture2D" uid="uid://j8juycemfy3n" path="res://assets/room/kamar/dinding.png" id="2_voqif"]
+[ext_resource type="Texture2D" uid="uid://dfn6yhjhftn6u" path="res://assets/room/Pintu.PNG" id="3_4o0tk"]
+[ext_resource type="PackedScene" uid="uid://1j34ppc8w0fw" path="res://scene/Player.tscn" id="4_y3k1n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5y0wh"]
+size = Vector2(210.33778, 263.19043)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2e52u"]
+size = Vector2(68, 128)
+
+[node name="ruang_tamu" type="Node2D" unique_id=584846202]
+script = ExtResource("1_os0bi")
+
+[node name="dinding" type="StaticBody2D" parent="." unique_id=319704054]
+position = Vector2(792, 584)
+scale = Vector2(9.142445, 0.25456858)
+collision_layer = 4
+collision_mask = 3
+
+[node name="Dinding" type="Sprite2D" parent="dinding" unique_id=210965423]
+position = Vector2(18.485207, -231.76465)
+scale = Vector2(0.21875985, 7.8564286)
+texture = ExtResource("2_voqif")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="dinding" unique_id=1648060743]
+position = Vector2(18.321152, 881.88354)
+shape = SubResource("RectangleShape2D_5y0wh")
+
+[node name="Pintu" type="Node2D" parent="." unique_id=1016098736]
+position = Vector2(500, 710)
+
+[node name="Sprite2D" type="Sprite2D" parent="Pintu" unique_id=1399763389]
+position = Vector2(-0.5, 0)
+scale = Vector2(1.9218746, 2.3281252)
+texture = ExtResource("3_4o0tk")
+
+[node name="Pintu_dalam_ruang_tamu_marker" type="Marker2D" parent="Pintu" unique_id=1298674374]
+position = Vector2(0, 20)
+
+[node name="Area2D" type="Area2D" parent="Pintu" unique_id=1482156251]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Pintu/Area2D" unique_id=1783687242]
+position = Vector2(-1, 1)
+shape = SubResource("RectangleShape2D_2e52u")
+
+[node name="Label" type="Label" parent="Pintu" unique_id=503424225]
+offset_left = -10.0
+offset_top = -91.0
+offset_right = -9.0
+offset_bottom = -68.0
+text = "[E]"
+
+[node name="player" parent="." unique_id=506976123 instance=ExtResource("4_y3k1n")]
+position = Vector2(499, 723)
+
+[node name="JudulPlaceholder" type="Label" parent="." unique_id=1979889129]
+offset_left = 780.0
+offset_top = 400.0
+offset_right = 781.0
+offset_bottom = 423.0
+theme_override_font_sizes/font_size = 32
+text = "RUANG TAMU (Placeholder)"
+
+[connection signal="body_entered" from="Pintu/Area2D" to="." method="_on_area_2d_body_entered_pintu"]
+[connection signal="body_exited" from="Pintu/Area2D" to="." method="_on_area_2d_body_exited_pintu"]

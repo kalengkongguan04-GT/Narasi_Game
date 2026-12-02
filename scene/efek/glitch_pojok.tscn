@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cflrm8b6fl0gt"]
+
+[ext_resource type="Script" path="res://script/glitch_pojok_zona.gd" id="1_j8egc"]
+
+[node name="GlitchPojok" type="Node" unique_id=131632062]
+script = ExtResource("1_j8egc")

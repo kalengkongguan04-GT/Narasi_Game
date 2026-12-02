@@ -1,0 +1,22 @@
+if {tidur_count} == 0:
+	MC: Kamar ini... kamar lamaku.
+	MC: Cat dindingnya, tirai itu, bahkan kipas yang berdecit di pojok. Semuanya masih sama.
+	MC: Tapi kenapa rasanya sudah lama sekali aku tidak melihatnya?
+elif {tidur_count} == 1:
+	MC: ...Pagi yang sama. Kenapa tidak ada yang berubah?
+else:
+	MC: Masih sama. Dan kepalaku terasa lebih berat dari tadi.
+- Tidur lagi
+	if {tidur_count} == 0:
+		MC: Mungkin aku cuma masih mengantuk. Tidur sebentar lagi tidak apa-apa.
+		set {tidur_count} += 1
+		[signal arg="tidur_ulang"]
+	elif {tidur_count} == 1:
+		MC: Sedikit lagi. Dunia di luar sana bisa menunggu.
+		set {tidur_count} += 1
+		[signal arg="tidur_ulang"]
+	else:
+		set {tidur_count} += 1
+		[signal arg="mulai_ending_tidur"]
+- Mencari tahu
+	MC: Tidak. Ada yang tidak beres. Aku harus tahu apa yang terjadi.

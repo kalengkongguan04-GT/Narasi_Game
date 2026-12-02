@@ -3,7 +3,7 @@ extends CanvasLayer
 @onready var rect: ColorRect = $ColorRect
 
 # --- Pengaturan glitch pojok ---
-const CORNER_AKTIF_AWAL := true   # false = pojok mati saat game mulai
+const CORNER_AKTIF_AWAL := false  # mati default, dinyalakan per scene
 const CORNER_DEFAULT := 0.5       # kekuatan pojok default (0.0 sampai 1.0)
 
 const PRESET := {
@@ -16,6 +16,7 @@ var _tween: Tween
 var _corner_tween: Tween
 var _intensity := 0.0
 var _corner := 0.0
+var _corner_owner_id := 0
 
 func _ready() -> void:
 	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -39,9 +40,6 @@ func play_custom(durasi: float, kekuatan: float) -> void:
 	_tween.tween_method(_set_intensity, kekuatan, 0.0, durasi * 0.7)
 
 # --- Glitch pojok (menetap) ---
-# Contoh: Glitch.set_corner(0.8)       -> naikkan pelan
-#         Glitch.set_corner(0.0)       -> matikan pelan
-#         Glitch.set_corner(0.3, 0.0)  -> langsung, tanpa transisi
 func set_corner(kekuatan: float, durasi: float = 0.5) -> void:
 	if _corner_tween and _corner_tween.is_valid():
 		_corner_tween.kill()
@@ -50,6 +48,18 @@ func set_corner(kekuatan: float, durasi: float = 0.5) -> void:
 		return
 	_corner_tween = create_tween()
 	_corner_tween.tween_method(_set_corner, _corner, kekuatan, durasi)
+
+# Dipakai oleh node GlitchPojok di tiap scene.
+# "pemilik" dicatat supaya scene lama yang keluar tidak mematikan
+# efek milik scene baru yang sudah masuk.
+func corner_masuk(pemilik: Object, kekuatan: float = CORNER_DEFAULT, durasi: float = 0.5) -> void:
+	_corner_owner_id = pemilik.get_instance_id()
+	set_corner(kekuatan, durasi)
+
+func corner_keluar(pemilik: Object, durasi: float = 0.0) -> void:
+	if _corner_owner_id == pemilik.get_instance_id():
+		_corner_owner_id = 0
+		set_corner(0.0, durasi)
 
 # --- Internal ---
 func _set_intensity(v: float) -> void:

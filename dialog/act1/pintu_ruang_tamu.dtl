@@ -1,0 +1,5 @@
+Pintu ruang tamu. Mau ke mana?
+- Ke Kamar
+	[signal arg="pergi_kamar"]
+- Ke Ruang Kerja
+	[signal arg="pergi_ruang_kerja"]

@@ -29,6 +29,9 @@ AnimasiUi="*uid://4l3rqu4nc8ab"
 [dialogic]
 
 directories/dch_directory={
+"Anak": "res://dialog/karakter/Anak.dch",
+"Istri": "res://dialog/karakter/Istri.dch",
+"MC": "res://dialog/karakter/MC.dch",
 "NPC": "res://dialog/player/NPC.dch",
 "character": "res://dialog/player/character.dch"
 }
@@ -36,9 +39,14 @@ directories/dtl_directory={
 "Baru": "res://dialog/Baru.dtl",
 "Jendela": "res://dialog/Jendela.dtl",
 "cermin": "res://dialog/cermin.dtl",
+"ending_tidur": "res://dialog/act1/ending_tidur.dtl",
 "example1": "res://dialog/example1.dtl",
 "foto_keluarga": "res://dialog/foto_keluarga.dtl",
 "kalender": "res://dialog/kalender.dtl",
+"kamar_pilihan": "res://dialog/act1/kamar_pilihan.dtl",
+"pintu_kamar": "res://dialog/act1/pintu_kamar.dtl",
+"pintu_ruang_kerja": "res://dialog/act1/pintu_ruang_kerja.dtl",
+"pintu_ruang_tamu": "res://dialog/act1/pintu_ruang_tamu.dtl",
 "timeline2": "res://dialog/timeline2.dtl"
 }
 layout/style_directory={
@@ -48,7 +56,14 @@ layout/style_directory={
 glossary/default_case_sensitive=true
 layout/style_list=["res://assets/dialog_style/custom_style_dialog.tres"]
 layout/default_style="res://assets/dialog_style/custom_style_dialog.tres"
-variables={}
+variables={
+"kalender_dilihat": false,
+"komputer_dibaca": false,
+"loop": 1.0,
+"sudah_ruang_kerja": false,
+"sudah_ruang_tamu": false,
+"tidur_count": 0.0
+}
 text/letter_speed=0.01
 text/initial_text_reveal_skippable=true
 text/text_reveal_skip_delay=0.1

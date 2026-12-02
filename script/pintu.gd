@@ -1,18 +1,29 @@
 extends Node2D
 
+const PINTU_TIMELINE := "res://dialog/act1/pintu_kamar.dtl"
+
 @onready var label = $Label
 var door_interact = false
-var room2 = "res://scene/Room_2.tscn"
 
-# Called when the node enters the scene tree for the first time.
+
 func _ready() -> void:
 	label.visible = false
+	if not Dialogic.signal_event.is_connected(_on_dialogic_signal):
+		Dialogic.signal_event.connect(_on_dialogic_signal)
 
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
+func _exit_tree() -> void:
+	if Dialogic.signal_event.is_connected(_on_dialogic_signal):
+		Dialogic.signal_event.disconnect(_on_dialogic_signal)
+
+
+func _process(_delta: float) -> void:
 	if door_interact and Input.is_action_just_pressed("interact"):
-		AnimasiUi.ganti_scene(room2, "Pintu_kamar/pintu_masuk_ruang_kamar_marker")
+		DoorNavigator.start_door_dialog(PINTU_TIMELINE)
+
+
+func _on_dialogic_signal(argument: Variant) -> void:
+	DoorNavigator.handle_signal(argument)
 
 
 func _on_area_2d_body_entered(body: Node2D) -> void:

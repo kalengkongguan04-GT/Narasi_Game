@@ -1,0 +1,5 @@
+Pintu kamar. Di baliknya ada rumah yang sudah lama tidak kulihat.
+- Ke Ruang Kerja
+	[signal arg="pergi_ruang_kerja"]
+- Ke Ruang Tamu
+	[signal arg="pergi_ruang_tamu"]
