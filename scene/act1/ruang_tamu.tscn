@@ -6,7 +6,13 @@
 [ext_resource type="PackedScene" uid="uid://1j34ppc8w0fw" path="res://scene/player.tscn" id="4_y3k1n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_5y0wh"]
-size = Vector2(210.33778, 263.19043)
+size = Vector2(680, 67)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kiri"]
+size = Vector2(20, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kanan"]
+size = Vector2(20, 320)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_2e52u"]
 size = Vector2(68, 128)
@@ -17,23 +23,33 @@ size = Vector2(110, 80)
 [node name="ruang_tamu" type="Node2D" unique_id=584846202]
 script = ExtResource("1_os0bi")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1842930001]
+position = Vector2(960, 677)
+zoom = Vector2(2.4, 2.4)
+
 [node name="dinding" type="StaticBody2D" parent="." unique_id=319704054]
-position = Vector2(792, 584)
-scale = Vector2(9.142445, 0.25456858)
+position = Vector2(960, 662)
 collision_layer = 4
 collision_mask = 3
 
 [node name="Dinding" type="Sprite2D" parent="dinding" unique_id=210965423]
-position = Vector2(18.485207, -231.76465)
-scale = Vector2(0.21875985, 7.8564286)
+scale = Vector2(0.6667, 0.9)
 texture = ExtResource("2_voqif")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="dinding" unique_id=1648060743]
-position = Vector2(18.321152, 881.88354)
+position = Vector2(0, 146.5)
 shape = SubResource("RectangleShape2D_5y0wh")
 
+[node name="BatasKiri" type="CollisionShape2D" parent="dinding" unique_id=1842930002]
+position = Vector2(-330, 0)
+shape = SubResource("RectangleShape2D_kiri")
+
+[node name="BatasKanan" type="CollisionShape2D" parent="dinding" unique_id=1842930003]
+position = Vector2(330, 0)
+shape = SubResource("RectangleShape2D_kanan")
+
 [node name="Pintu" type="Node2D" parent="." unique_id=1016098736]
-position = Vector2(500, 710)
+position = Vector2(755, 708)
 
 [node name="Sprite2D" type="Sprite2D" parent="Pintu" unique_id=1399763389]
 position = Vector2(-0.5, 0)
@@ -41,7 +57,7 @@ scale = Vector2(1.9218746, 2.3281252)
 texture = ExtResource("3_4o0tk")
 
 [node name="Pintu_dalam_ruang_tamu_marker" type="Marker2D" parent="Pintu" unique_id=1298674374]
-position = Vector2(0, 20)
+position = Vector2(0, 17)
 
 [node name="Area2D" type="Area2D" parent="Pintu" unique_id=1482156251]
 
@@ -57,18 +73,18 @@ offset_bottom = -68.0
 text = "[E]"
 
 [node name="player" parent="." unique_id=506976123 instance=ExtResource("4_y3k1n")]
-position = Vector2(499, 723)
+position = Vector2(755, 723)
 
 [node name="JudulPlaceholder" type="Label" parent="." unique_id=1979889129]
-offset_left = 780.0
-offset_top = 400.0
-offset_right = 781.0
-offset_bottom = 423.0
-theme_override_font_sizes/font_size = 32
+offset_left = 785.0
+offset_top = 560.0
+offset_right = 1135.0
+offset_bottom = 605.0
+theme_override_font_sizes/font_size = 20
 text = "RUANG TAMU (Placeholder)"
 
 [node name="tv" type="Node2D" parent="." unique_id=1379304955]
-position = Vector2(1000, 700)
+position = Vector2(1075, 700)
 
 [node name="Frame" type="ColorRect" parent="tv" unique_id=1412206741]
 offset_left = -45.0

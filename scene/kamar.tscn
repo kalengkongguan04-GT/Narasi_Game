@@ -13,58 +13,73 @@
 [ext_resource type="Texture2D" uid="uid://dnkvslek2g5of" path="res://assets/room/kamar/Kasur.PNG" id="11_aksgo"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4wspe"]
-size = Vector2(210.33778, 263.19043)
+size = Vector2(680, 67)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kiri"]
+size = Vector2(20, 320)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kanan"]
+size = Vector2(20, 320)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_xrivr"]
-size = Vector2(76, 45)
+size = Vector2(68, 45)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_13qdw"]
-size = Vector2(87.5, 60)
+size = Vector2(76, 60)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_b1lj4"]
-size = Vector2(182, 80)
+size = Vector2(140, 80)
 
 [node name="kamar" type="Node2D" unique_id=1144989221]
 script = ExtResource("1_tgv5j")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1842910001]
+position = Vector2(960, 677)
+zoom = Vector2(2.4, 2.4)
+
 [node name="pintu_dalam_ruang_kamar_marker" type="Marker2D" parent="." unique_id=480597514]
-position = Vector2(1214, 728)
+position = Vector2(1045, 725)
 
 [node name="dinding" type="StaticBody2D" parent="." unique_id=422966546]
-position = Vector2(792, 584)
-scale = Vector2(9.142445, 0.25456858)
+position = Vector2(960, 662)
 collision_layer = 4
 collision_mask = 3
 metadata/_edit_group_ = true
 
 [node name="Dinding" type="Sprite2D" parent="dinding" unique_id=2079939254]
-position = Vector2(18.485207, -231.76465)
-scale = Vector2(0.21875985, 7.8564286)
+scale = Vector2(0.6667, 0.9)
 texture = ExtResource("2_nfouf")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="dinding" unique_id=339728602]
-position = Vector2(18.321152, 881.88354)
-scale = Vector2(0.99999875, 0.9999986)
+position = Vector2(0, 146.5)
 shape = SubResource("RectangleShape2D_4wspe")
+
+[node name="BatasKiri" type="CollisionShape2D" parent="dinding" unique_id=1842910002]
+position = Vector2(-330, 0)
+shape = SubResource("RectangleShape2D_kiri")
+
+[node name="BatasKanan" type="CollisionShape2D" parent="dinding" unique_id=1842910003]
+position = Vector2(330, 0)
+shape = SubResource("RectangleShape2D_kanan")
 
 [node name="foto_keluarga" type="StaticBody2D" parent="." unique_id=362296468]
 script = ExtResource("3_rlyqu")
 
 [node name="Sprite2D" type="Sprite2D" parent="foto_keluarga" unique_id=769427527]
-position = Vector2(712, 700)
-scale = Vector2(1.5, 1.5)
+position = Vector2(815, 702)
+scale = Vector2(1.4, 1.4)
 texture = ExtResource("4_tgv5j")
 
 [node name="Area2D" type="Area2D" parent="foto_keluarga" unique_id=1039271598]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="foto_keluarga/Area2D" unique_id=1164955989]
-position = Vector2(713, 709.5)
+position = Vector2(815, 709.5)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="Label" type="Label" parent="foto_keluarga" unique_id=345445134]
-offset_left = 703.0
+offset_left = 805.0
 offset_top = 645.0
-offset_right = 726.0
+offset_right = 828.0
 offset_bottom = 668.0
 text = "[E]"
 
@@ -73,20 +88,20 @@ position = Vector2(0, 200)
 script = ExtResource("5_hubrv")
 
 [node name="Sprite2D" type="Sprite2D" parent="jendela" unique_id=1420764217]
-position = Vector2(466, 504)
-scale = Vector2(1.5, 1.5)
+position = Vector2(705, 502)
+scale = Vector2(1.4, 1.4)
 texture = ExtResource("6_hubrv")
 
 [node name="Area2D" type="Area2D" parent="jendela" unique_id=1540791616]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="jendela/Area2D" unique_id=1615879174]
-position = Vector2(466.75, 501)
+position = Vector2(705, 502)
 shape = SubResource("RectangleShape2D_13qdw")
 
 [node name="Label" type="Label" parent="jendela" unique_id=1085174834]
-offset_left = 454.0
+offset_left = 695.0
 offset_top = 423.0
-offset_right = 477.0
+offset_right = 718.0
 offset_bottom = 446.0
 text = "[E]"
 
@@ -95,45 +110,47 @@ position = Vector2(0, 200)
 script = ExtResource("6_gy6pt")
 
 [node name="Sprite2D" type="Sprite2D" parent="cermin" unique_id=411211893]
-position = Vector2(932, 508)
-scale = Vector2(1.5, 1.5)
+position = Vector2(925, 508)
+scale = Vector2(1.4, 1.4)
 texture = ExtResource("8_gy6pt")
 
 [node name="Area2D" type="Area2D" parent="cermin" unique_id=1705796965]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="cermin/Area2D" unique_id=464461522]
-position = Vector2(930, 506)
+position = Vector2(925, 506)
 shape = SubResource("RectangleShape2D_xrivr")
 
 [node name="Label" type="Label" parent="cermin" unique_id=1107009071]
-offset_left = 921.0
+offset_left = 916.0
 offset_top = 449.0
-offset_right = 944.0
+offset_right = 939.0
 offset_bottom = 472.0
 text = "[E]"
 
 [node name="player" parent="." unique_id=506976123 instance=ExtResource("7_aksgo")]
-position = Vector2(1702, 724)
+position = Vector2(1155, 724)
 
 [node name="pintu" parent="." unique_id=1678238640 instance=ExtResource("8_gkpvu")]
-position = Vector2(1214, 708)
+position = Vector2(1045, 708)
 
 [node name="kasur" type="Node2D" parent="." unique_id=660571931]
-position = Vector2(1700, 700)
+position = Vector2(1195, 705)
 
 [node name="Sprite2D" type="Sprite2D" parent="kasur" unique_id=1743684342]
-position = Vector2(137, 43)
-scale = Vector2(3.1, 3.1)
+position = Vector2(0, 38)
+scale = Vector2(2.4, 2.4)
 texture = ExtResource("11_aksgo")
 
 [node name="Label" type="Label" parent="kasur" unique_id=48597838]
-offset_right = 40.0
-offset_bottom = 23.0
+offset_left = -20.0
+offset_top = -30.0
+offset_right = 20.0
+offset_bottom = -7.0
 
 [node name="Area2D" type="Area2D" parent="kasur" unique_id=112185176]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="kasur/Area2D" unique_id=1883069525]
-position = Vector2(130, 33)
+position = Vector2(0, 30)
 shape = SubResource("RectangleShape2D_b1lj4")
 
 [connection signal="body_entered" from="foto_keluarga/Area2D" to="foto_keluarga" method="_on_area_2d_body_entered"]
