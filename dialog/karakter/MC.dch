@@ -10,12 +10,22 @@
 "style": "custom_style_dialog",
 "suffix": ""
 },
-&"default_portrait": "",
+&"default_portrait": "pose_default",
 &"description": "",
 &"display_name": "MC",
 &"mirror": false,
 &"nicknames": ["MC"],
-&"offset": Vector2(0, 0),
-&"portraits": {},
-&"scale": 1.0
+&"offset": Vector2(0, -305),
+&"portraits": {
+"pose_default": {
+"export_overrides": {
+"image": "\"res://player/player_dialog_pose.png\""
+},
+"mirror": true,
+"offset": Vector2(0, 0),
+"scale": 1,
+"scene": ""
+}
+},
+&"scale": 0.5
 }

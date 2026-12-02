@@ -36,7 +36,6 @@ directories/dch_directory={
 "character": "res://dialog/player/character.dch"
 }
 directories/dtl_directory={
-"Baru": "res://dialog/Baru.dtl",
 "Jendela": "res://dialog/Jendela.dtl",
 "cermin": "res://dialog/cermin.dtl",
 "ending_tidur": "res://dialog/act1/ending_tidur.dtl",
