@@ -27,6 +27,7 @@ const NO_PAUSE_SCENES: Array[String] = [
 
 var _root: Control
 var _continue_button: Button
+var _is_closing: bool = false
 
 
 func _ready() -> void:
@@ -115,7 +116,7 @@ func _can_pause() -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not event.is_action_pressed("ui_cancel"):
+	if _is_closing or not event.is_action_pressed("ui_cancel"):
 		return
 	if _root.visible:
 		resume()
@@ -127,8 +128,15 @@ func _unhandled_input(event: InputEvent) -> void:
 
 # --- Tombol ---
 func _on_restart_pressed() -> void:
+	if _is_closing:
+		return
+	_is_closing = true
 	resume()
+	Act1Progress.cancel_active_flows()
+	_stop_effects(false)
+	await _stop_dialogic()
 	get_tree().reload_current_scene()
+	_is_closing = false
 
 
 func _on_settings_pressed() -> void:
@@ -138,5 +146,40 @@ func _on_settings_pressed() -> void:
 
 
 func _on_back_pressed() -> void:
+	if _is_closing:
+		return
+	_is_closing = true
 	resume()
+	Act1Progress.reset_progress()
+	_stop_effects(true)
+	await _stop_dialogic()
 	get_tree().change_scene_to_file(MAIN_MENU_SCENE)
+	_is_closing = false
+
+
+func _stop_effects(stop_music: bool) -> void:
+	var glitch := get_node_or_null("/root/Glitch")
+	if glitch != null and glitch.has_method("stop_all"):
+		glitch.stop_all()
+	if stop_music:
+		var audio_manager := get_node_or_null("/root/AudioManager")
+		if audio_manager != null and audio_manager.has_method("stop_bgm"):
+			audio_manager.stop_bgm(0.2)
+
+
+func _stop_dialogic() -> void:
+	var dialogic := get_node_or_null("/root/Dialogic")
+	if dialogic == null:
+		return
+	if "paused" in dialogic:
+		dialogic.paused = false
+	if dialogic.has_method("end_timeline"):
+		await dialogic.end_timeline(true)
+	if dialogic.has_method("clear"):
+		await dialogic.clear(1)
+	if "Styles" in dialogic and dialogic.Styles != null and dialogic.Styles.has_method("get_layout_node"):
+		var layout: Node = dialogic.Styles.get_layout_node()
+		if is_instance_valid(layout):
+			if layout.get_parent() != null:
+				layout.get_parent().remove_child(layout)
+			layout.queue_free()

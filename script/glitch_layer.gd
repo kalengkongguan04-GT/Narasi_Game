@@ -49,6 +49,16 @@ func set_corner(kekuatan: float, durasi: float = 0.5) -> void:
 	_corner_tween = create_tween()
 	_corner_tween.tween_method(_set_corner, _corner, kekuatan, durasi)
 
+
+func stop_all() -> void:
+	if _tween and _tween.is_valid():
+		_tween.kill()
+	if _corner_tween and _corner_tween.is_valid():
+		_corner_tween.kill()
+	_corner_owner_id = 0
+	_set_intensity(0.0)
+	_set_corner(0.0)
+
 # Dipakai oleh node GlitchPojok di tiap scene.
 # "pemilik" dicatat supaya scene lama yang keluar tidak mematikan
 # efek milik scene baru yang sudah masuk.

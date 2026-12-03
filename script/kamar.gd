@@ -42,23 +42,26 @@ func _ready() -> void:
 	var is_awal_loop := Act1Progress.awal_loop
 	Act1Progress.awal_loop = false
 	if is_awal_loop:
+		var epoch := Act1Progress.flow_epoch
 		var current_loop := int(Dialogic.VAR.get_variable("loop", 1))
 		if current_loop == 1:
 			Act1Progress.jalankan_pembuka_loop1()
 		elif current_loop == 2:
 			await _wait_dialogic_idle()
-			if is_inside_tree():
+			if epoch == Act1Progress.flow_epoch and is_inside_tree():
 				Dialogic.start(TIMELINE_BANGUN_LOOP2)
 		elif current_loop == 3:
 			await _wait_dialogic_idle()
-			if is_inside_tree():
+			if epoch == Act1Progress.flow_epoch and is_inside_tree():
 				Dialogic.start(TIMELINE_BANGUN_LOOP3)
 		elif current_loop == 4:
 			await _wait_dialogic_idle()
-			if is_inside_tree():
+			if epoch == Act1Progress.flow_epoch and is_inside_tree():
 				Dialogic.start(TIMELINE_KABUR_LOOP4)
 	else:
-		AudioManager.play_act_bgm(1)
+		var audio_manager := get_node_or_null("/root/AudioManager")
+		if audio_manager != null and audio_manager.has_method("play_act_bgm"):
+			audio_manager.play_act_bgm(1)
 
 
 func _wait_dialogic_idle() -> void:
@@ -106,8 +109,9 @@ func _on_dialogic_signal(argument: Variant) -> void:
 			Act1Progress.awal_loop = false
 			AnimasiUi.ganti_scene("res://scene/kamar.tscn")
 		"mulai_ending_tidur":
+			var epoch := Act1Progress.flow_epoch
 			await _wait_dialogic_idle()
-			if is_inside_tree():
+			if epoch == Act1Progress.flow_epoch and is_inside_tree():
 				Dialogic.start(TIMELINE_ENDING_TIDUR)
 		"ending_tidur_selesai":
 			Act1Progress.reset_progress()

@@ -12,7 +12,10 @@ File yang disentuh:
 - script/ruang_kerja.gd
 - script/cermin.gd
 - script/foto_keluarga.gd
+- script/pause_menu.gd (tutup Dialogic & batalkan alur aktif saat Back/Restart)
+- script/mainmenu.gd (bersihkan sisa layout Dialogic di `_ready`)
+- script/glitch_layer.gd (tambah `stop_all()`)
 - script/jendela.gd
 - CATATAN_PROYEK.md
 - kunci/A.md
-Terakhir diperbarui: 2026-12-03 06:18 WIB
+Terakhir diperbarui: 2026-12-03 07:10 WIB

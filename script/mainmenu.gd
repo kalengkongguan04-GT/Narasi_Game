@@ -14,6 +14,7 @@ extends Control
 
 
 func _ready() -> void:
+	_clear_residual_dialogic()
 	popup.visible = false
 
 	%start.pressed.connect(_on_start_pressed)
@@ -30,6 +31,21 @@ func _ready() -> void:
 		load_button.disabled = not SaveManager.has_save()
 
 	%start.grab_focus()
+
+
+func _clear_residual_dialogic() -> void:
+	var dialogic := get_node_or_null("/root/Dialogic")
+	if dialogic == null:
+		return
+	if "Styles" in dialogic and dialogic.Styles != null and dialogic.Styles.has_method("has_active_layout_node"):
+		if dialogic.Styles.has_active_layout_node():
+			var layout: Node = dialogic.Styles.get_layout_node()
+			if is_instance_valid(layout):
+				if layout.get_parent() != null:
+					layout.get_parent().remove_child(layout)
+				layout.queue_free()
+	if dialogic.current_timeline != null and dialogic.has_method("end_timeline"):
+		dialogic.end_timeline(true)
 
 
 # --- Menu utama ---

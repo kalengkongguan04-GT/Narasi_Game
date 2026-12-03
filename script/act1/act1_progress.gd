@@ -30,6 +30,7 @@ static var awal_loop := true
 static var sedang_monolog_kamar := false
 static var _sedang_pindah_loop := false
 static var _pembuka_sedang_berjalan := false
+static var flow_epoch := 0
 
 # Penanda [ONCE - GLOBAL] (bertahan lintas Loop 1-4, di-reset hanya di reset_progress())
 static var a1_1_c1_sudah := false
@@ -61,7 +62,16 @@ static func is_act1() -> bool:
 	return int(Dialogic.VAR.get_variable("babak", 1)) == 1
 
 
+static func cancel_active_flows() -> void:
+	flow_epoch += 1
+	_pembuka_sedang_berjalan = false
+	_ketukan_sedang_berjalan = false
+	_sedang_pindah_loop = false
+	sedang_monolog_kamar = false
+
+
 static func reset_progress() -> void:
+	cancel_active_flows()
 	Dialogic.VAR.reset()
 	Dialogic.VAR.set_variable("babak", 1)
 	Dialogic.VAR.set_variable("ending_akhir", "")
@@ -77,9 +87,6 @@ static func reset_progress() -> void:
 
 	_reset_per_loop_flags()
 	awal_loop = true
-	sedang_monolog_kamar = false
-	_sedang_pindah_loop = false
-	_pembuka_sedang_berjalan = false
 
 	a1_1_c1_sudah = false
 	a1_2_sudah = false
@@ -153,6 +160,7 @@ static func jalankan_pembuka_loop1() -> void:
 	if not is_act1() or a1_1_c1_sudah or _pembuka_sedang_berjalan:
 		return
 	_pembuka_sedang_berjalan = true
+	var epoch := flow_epoch
 
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree == null:
@@ -160,20 +168,28 @@ static func jalankan_pembuka_loop1() -> void:
 		return
 
 	await _wait_idle(tree)
+	if epoch != flow_epoch or not is_act1():
+		_pembuka_sedang_berjalan = false
+		return
 	a1_1_c1_sudah = true
 	await _play_and_wait(tree, A1_1_C1_TIMELINE)
+	if epoch != flow_epoch or not is_act1():
+		_pembuka_sedang_berjalan = false
+		return
 
 	if not a1_2_sudah:
 		a1_2_sudah = true
 		await _play_and_wait(tree, A1_2_TIMELINE)
 
-	_pembuka_sedang_berjalan = false
+	if epoch == flow_epoch:
+		_pembuka_sedang_berjalan = false
 
 
 static func mulai_loop_berikutnya() -> void:
 	if not is_act1() or _sedang_pindah_loop:
 		return
 	_sedang_pindah_loop = true
+	var epoch := flow_epoch
 
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree == null:
@@ -181,6 +197,9 @@ static func mulai_loop_berikutnya() -> void:
 		return
 
 	await _wait_idle(tree)
+	if epoch != flow_epoch or not is_act1():
+		_sedang_pindah_loop = false
+		return
 
 	var current_loop := int(Dialogic.VAR.get_variable("loop", 1))
 	Dialogic.VAR.set_variable("loop", current_loop + 1)
@@ -191,14 +210,21 @@ static func mulai_loop_berikutnya() -> void:
 	_reset_per_loop_flags()
 
 	await _play_and_wait(tree, A1_TRANSISI_LOOP_TIMELINE)
+	if epoch != flow_epoch or not is_act1():
+		_sedang_pindah_loop = false
+		return
 
 	awal_loop = true
 	AnimasiUi.ganti_scene(KAMAR_SCENE)
 	await tree.process_frame
 	while AnimasiUi.is_transitioning:
 		await tree.process_frame
+		if epoch != flow_epoch:
+			_sedang_pindah_loop = false
+			return
 
-	_sedang_pindah_loop = false
+	if epoch == flow_epoch:
+		_sedang_pindah_loop = false
 
 
 static func cek_ketukan() -> void:
@@ -221,6 +247,7 @@ static func cek_ketukan() -> void:
 
 	ketukan_sudah_terjadi = true
 	_ketukan_sedang_berjalan = true
+	var epoch := flow_epoch
 
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree == null:
@@ -228,6 +255,9 @@ static func cek_ketukan() -> void:
 		return
 
 	await _wait_idle(tree)
+	if epoch != flow_epoch or not is_act1():
+		_ketukan_sedang_berjalan = false
+		return
 
 	var current_scene_path := ""
 	if tree.current_scene != null:
@@ -236,41 +266,72 @@ static func cek_ketukan() -> void:
 		AnimasiUi.ganti_scene(RUANG_TAMU_SCENE, RUANG_TAMU_MARKER)
 		await tree.process_frame
 		await _wait_idle(tree)
+		if epoch != flow_epoch or not is_act1():
+			_ketukan_sedang_berjalan = false
+			return
 
 	if tree.current_scene != null and tree.current_scene.scene_file_path == RUANG_TAMU_SCENE:
 		if current_loop == 1:
 			await _play_and_wait(tree, A1_5_KETUKAN_TIMELINE)
+			if epoch != flow_epoch or not is_act1():
+				_ketukan_sedang_berjalan = false
+				return
 			if not a1_6_c2_sudah:
 				a1_6_c2_sudah = true
 				await _play_and_wait(tree, A1_6_C2_TIMELINE)
+				if epoch != flow_epoch or not is_act1():
+					_ketukan_sedang_berjalan = false
+					return
 			await _play_and_wait(tree, A1_7_DIALOG_BERTIGA_TIMELINE)
+			if epoch != flow_epoch or not is_act1():
+				_ketukan_sedang_berjalan = false
+				return
 			set_npc_visible(tree.current_scene, ["Risa", "Ridi"], false)
 
 			sedang_monolog_kamar = true
 			AnimasiUi.ganti_scene(KAMAR_SCENE)
 			await tree.process_frame
 			await _wait_idle(tree)
+			if epoch != flow_epoch or not is_act1():
+				_ketukan_sedang_berjalan = false
+				return
 
 			await _play_and_wait(tree, A1_8_MONOLOG_KAMAR_TIMELINE)
+			if epoch != flow_epoch or not is_act1():
+				_ketukan_sedang_berjalan = false
+				return
 			await _play_and_wait(tree, A1_9_C3_KENYATAAN_TIMELINE)
+			if epoch != flow_epoch or not is_act1():
+				_ketukan_sedang_berjalan = false
+				return
 			_ketukan_sedang_berjalan = false
 			await mulai_loop_berikutnya()
 			return
 		elif current_loop == 2:
 			await _play_and_wait(tree, A1_12_DIALOG_4_TIMELINE)
+			if epoch != flow_epoch or not is_act1():
+				_ketukan_sedang_berjalan = false
+				return
 			set_npc_visible(tree.current_scene, ["Risa", "Ridi"], false)
 
 			sedang_monolog_kamar = true
 			AnimasiUi.ganti_scene(KAMAR_SCENE)
 			await tree.process_frame
 			await _wait_idle(tree)
+			if epoch != flow_epoch or not is_act1():
+				_ketukan_sedang_berjalan = false
+				return
 
 			await _play_and_wait(tree, A1_13_MONOLOG_KAMAR_LOOP2_TIMELINE)
+			if epoch != flow_epoch or not is_act1():
+				_ketukan_sedang_berjalan = false
+				return
 			_ketukan_sedang_berjalan = false
 			await mulai_loop_berikutnya()
 			return
 
-	_ketukan_sedang_berjalan = false
+	if epoch == flow_epoch:
+		_ketukan_sedang_berjalan = false
 
 
 static func jalankan_loop3_ruang_tamu() -> void:
@@ -279,6 +340,7 @@ static func jalankan_loop3_ruang_tamu() -> void:
 	ml3_rt_sudah = true
 	ketukan_sudah_terjadi = true
 	_ketukan_sedang_berjalan = true
+	var epoch := flow_epoch
 
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree == null:
@@ -286,8 +348,17 @@ static func jalankan_loop3_ruang_tamu() -> void:
 		return
 
 	await _wait_idle(tree)
+	if epoch != flow_epoch or not is_act1():
+		_ketukan_sedang_berjalan = false
+		return
 	await _play_and_wait(tree, "res://dialog/act1/A1_ML3_RT.dtl")
+	if epoch != flow_epoch or not is_act1():
+		_ketukan_sedang_berjalan = false
+		return
 	await _play_and_wait(tree, A1_14_DIALOG_6_TIMELINE)
+	if epoch != flow_epoch:
+		_ketukan_sedang_berjalan = false
+		return
 	set_npc_visible(tree.current_scene, ["Risa", "Ridi"], false)
 	_ketukan_sedang_berjalan = false
 
@@ -296,6 +367,7 @@ static func jalankan_monolog_kamar_loop3() -> void:
 	if not is_act1() or _ketukan_sedang_berjalan or _sedang_pindah_loop:
 		return
 	_ketukan_sedang_berjalan = true
+	var epoch := flow_epoch
 
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree == null:
@@ -303,23 +375,36 @@ static func jalankan_monolog_kamar_loop3() -> void:
 		return
 
 	await _wait_idle(tree)
+	if epoch != flow_epoch or not is_act1():
+		_ketukan_sedang_berjalan = false
+		return
 
 	sedang_monolog_kamar = true
 	AnimasiUi.ganti_scene(KAMAR_SCENE)
 	await tree.process_frame
 	await _wait_idle(tree)
+	if epoch != flow_epoch or not is_act1():
+		_ketukan_sedang_berjalan = false
+		return
 
 	if tree.current_scene != null and tree.current_scene.scene_file_path == KAMAR_SCENE:
 		await _play_and_wait(tree, A1_16_MENUNGGU_MALAM_TIMELINE)
+		if epoch != flow_epoch or not is_act1():
+			_ketukan_sedang_berjalan = false
+			return
 		set_npc_visible(tree.current_scene, ["Risa"], false)
 		if not a1_17_c4_sudah:
 			a1_17_c4_sudah = true
 			await _play_and_wait(tree, A1_17_C4_CUTSCENE_TIMELINE)
+			if epoch != flow_epoch or not is_act1():
+				_ketukan_sedang_berjalan = false
+				return
 		_ketukan_sedang_berjalan = false
 		await mulai_loop_berikutnya()
 		return
 
-	_ketukan_sedang_berjalan = false
+	if epoch == flow_epoch:
+		_ketukan_sedang_berjalan = false
 
 
 static func jalankan_kabur_loop4() -> void:
@@ -328,6 +413,7 @@ static func jalankan_kabur_loop4() -> void:
 	a1_18_kabur_sudah = true
 	ketukan_sudah_terjadi = true
 	_ketukan_sedang_berjalan = true
+	var epoch := flow_epoch
 
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree == null:
@@ -335,6 +421,9 @@ static func jalankan_kabur_loop4() -> void:
 		return
 
 	await _play_and_wait(tree, A1_18_KABUR_LOOP4_TIMELINE, "kabur")
+	if epoch != flow_epoch or not is_act1():
+		_ketukan_sedang_berjalan = false
+		return
 
 	if tree.current_scene != null and tree.current_scene.scene_file_path == RUANG_TAMU_SCENE:
 		var player := tree.current_scene.get_node_or_null("player") as Node2D
@@ -345,14 +434,21 @@ static func jalankan_kabur_loop4() -> void:
 		if not a1_19_emosi_sudah:
 			a1_19_emosi_sudah = true
 			await _play_and_wait(tree, A1_19_LEDAKAN_EMOSI_TIMELINE)
+			if epoch != flow_epoch or not is_act1():
+				_ketukan_sedang_berjalan = false
+				return
 			set_npc_visible(tree.current_scene, ["Risa", "Ridi"], false)
 
 		if not a1_20_c5_sudah:
 			a1_20_c5_sudah = true
 			await _play_and_wait(tree, A1_20_C5_TRANSISI_ACT2_TIMELINE)
+			if epoch != flow_epoch or not is_act1():
+				_ketukan_sedang_berjalan = false
+				return
 
 		_ketukan_sedang_berjalan = false
 		await Act2Manager.mulai()
 		return
 
-	_ketukan_sedang_berjalan = false
+	if epoch == flow_epoch:
+		_ketukan_sedang_berjalan = false
