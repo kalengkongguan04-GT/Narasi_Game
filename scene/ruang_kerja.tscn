@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dfn6yhjhftn6u" path="res://assets/room/Pintu.PNG" id="3_7ugm1"]
 [ext_resource type="Texture2D" uid="uid://cawolc4f41bx3" path="res://assets/room/ruang_kerja/meja.png" id="3_txtkx"]
 [ext_resource type="Texture2D" uid="uid://ewfvhg1cidhb" path="res://assets/room/ruang_kerja/Kalender.png" id="6_acwpq"]
-[ext_resource type="Texture2D" uid="uid://dddsyg718o41s" path="res://player/Idle-Sheet.png" id="7_npc"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/mc/mc_frames.tres" id="7_mc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_pie5w"]
 size = Vector2(680, 67)
@@ -166,16 +166,16 @@ text = "[E]"
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1842920020]
 
-[node name="MCMasaLalu" type="Sprite2D" parent="NPCs" unique_id=1842920021]
+[node name="MCMasaLalu" type="AnimatedSprite2D" parent="NPCs" unique_id=1842920021]
 visible = false
-modulate = Color(0.7, 0.75, 0.85, 0.92)
+modulate = Color(0.68, 0.72, 0.82, 0.85)
 texture_filter = 1
 position = Vector2(1041, 723)
-scale = Vector2(3, 3)
-texture = ExtResource("7_npc")
+scale = Vector2(0.8, 0.8)
+sprite_frames = ExtResource("7_mc")
+animation = &"idle"
+autoplay = "idle"
 flip_h = true
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 32)
 
 [connection signal="body_entered" from="Pintu/Area2D" to="." method="_on_area_2d_body_entered_pintu"]
 [connection signal="body_exited" from="Pintu/Area2D" to="." method="_on_area_2d_body_exited_pintu"]

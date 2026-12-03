@@ -22,6 +22,7 @@ static func mulai() -> void:
 	if _sedang_berjalan:
 		return
 	_sedang_berjalan = true
+	var epoch := Act1Progress.flow_epoch
 
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree == null:
@@ -29,6 +30,9 @@ static func mulai() -> void:
 		return
 
 	await _wait_dialogic_idle(tree)
+	if epoch != Act1Progress.flow_epoch:
+		_sedang_berjalan = false
+		return
 	Dialogic.VAR.set_variable("babak", 3)
 
 	var current_path := ""
@@ -38,6 +42,9 @@ static func mulai() -> void:
 		AnimasiUi.ganti_scene(KAMAR_SCENE)
 		await tree.process_frame
 		await _wait_dialogic_idle(tree)
+		if epoch != Act1Progress.flow_epoch:
+			_sedang_berjalan = false
+			return
 
 	_hide_npcs(tree)
 
@@ -46,15 +53,19 @@ static func mulai() -> void:
 
 	if hasil_turning_point == "pasrah":
 		await _jalankan_timeline(tree, TIMELINE_ENDING2)
+		if epoch != Act1Progress.flow_epoch:
+			_sedang_berjalan = false
+			return
 		ending_hasil = "ending2"
 	else:
 		if hasil_turning_point != "hakim":
 			push_warning("Act3Manager: hasil_turning_point tidak dikenali ('%s'), memakai jalur hakim." % hasil_turning_point)
 		_play_act_bgm(tree, 3)
-		await _jalankan_timeline(tree, TIMELINE_RUANG_PUTIH)
-		await _jalankan_timeline(tree, TIMELINE_PEMBUKA)
-		await _jalankan_timeline(tree, TIMELINE_KONFRONTASI)
-		await _jalankan_timeline(tree, TIMELINE_VONIS)
+		for tl in [TIMELINE_RUANG_PUTIH, TIMELINE_PEMBUKA, TIMELINE_KONFRONTASI, TIMELINE_VONIS]:
+			await _jalankan_timeline(tree, tl)
+			if epoch != Act1Progress.flow_epoch:
+				_sedang_berjalan = false
+				return
 
 		var hasil_akhir := str(Dialogic.VAR.get_variable("ending_akhir", "ending3"))
 		if hasil_akhir == "ending1":
@@ -63,10 +74,16 @@ static func mulai() -> void:
 		else:
 			await _jalankan_timeline(tree, TIMELINE_ENDING3)
 			ending_hasil = "ending3"
+		if epoch != Act1Progress.flow_epoch:
+			_sedang_berjalan = false
+			return
 
 	Dialogic.VAR.set_variable("ending_akhir", ending_hasil)
 	print("Act3Manager selesai | ending_akhir=", ending_hasil)
 	await _jalankan_timeline(tree, TIMELINE_TAMAT)
+	if epoch != Act1Progress.flow_epoch:
+		_sedang_berjalan = false
+		return
 
 	Dialogic.VAR.reset()
 	Act1Progress.reset_progress()

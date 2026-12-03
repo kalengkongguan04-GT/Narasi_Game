@@ -31,6 +31,7 @@ static func mulai() -> void:
 	if _sedang_berjalan:
 		return
 	_sedang_berjalan = true
+	var epoch := Act1Progress.flow_epoch
 
 	var tree := Engine.get_main_loop() as SceneTree
 	if tree == null:
@@ -38,15 +39,24 @@ static func mulai() -> void:
 		return
 
 	await _wait_idle(tree)
+	if epoch != Act1Progress.flow_epoch:
+		_sedang_berjalan = false
+		return
 	Dialogic.VAR.set_variable("babak", 2)
 	_play_act_bgm(tree, 2)
 
 	for step in LANGKAH:
+		if epoch != Act1Progress.flow_epoch:
+			_sedang_berjalan = false
+			return
 		var scene_path: String = step["scene"]
 		if not scene_path.is_empty():
 			AnimasiUi.ganti_scene(scene_path)
 			await tree.process_frame
 			await _wait_idle(tree)
+			if epoch != Act1Progress.flow_epoch:
+				_sedang_berjalan = false
+				return
 
 		var active_npcs: Array = step.get("npcs", [])
 		_set_visible_npcs(tree, active_npcs)
@@ -54,10 +64,14 @@ static func mulai() -> void:
 		Dialogic.start(step["timeline"])
 		await tree.process_frame
 		await _wait_idle(tree)
+		if epoch != Act1Progress.flow_epoch:
+			_sedang_berjalan = false
+			return
 
 	_set_visible_npcs(tree, [])
 	_sedang_berjalan = false
-	Act3Manager.mulai()
+	if epoch == Act1Progress.flow_epoch:
+		Act3Manager.mulai()
 
 
 static func _play_act_bgm(tree: SceneTree, act_number: int) -> void:

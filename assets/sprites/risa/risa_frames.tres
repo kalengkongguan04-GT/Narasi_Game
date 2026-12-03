@@ -1,0 +1,63 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/sprites/risa/idle/risa_idle_1.png" id="1_i1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/risa/idle/risa_idle_2.png" id="2_i2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/risa/idle/risa_idle_3.png" id="3_i3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/risa/idle/risa_idle_4.png" id="4_i4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/risa/walk/risa_walk_1.png" id="5_w1"]
+[ext_resource type="Texture2D" path="res://assets/sprites/risa/walk/risa_walk_2.png" id="6_w2"]
+[ext_resource type="Texture2D" path="res://assets/sprites/risa/walk/risa_walk_3.png" id="7_w3"]
+[ext_resource type="Texture2D" path="res://assets/sprites/risa/walk/risa_walk_4.png" id="8_w4"]
+[ext_resource type="Texture2D" path="res://assets/sprites/risa/walk/risa_walk_5.png" id="9_w5"]
+[ext_resource type="Texture2D" path="res://assets/sprites/risa/walk/risa_walk_6.png" id="10_w6"]
+[ext_resource type="Texture2D" path="res://assets/sprites/risa/walk/risa_walk_7.png" id="11_w7"]
+[ext_resource type="Texture2D" path="res://assets/sprites/risa/walk/risa_walk_8.png" id="12_w8"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_i1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_i2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_i3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_i4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_w1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_w2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_w3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_w4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_w5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_w6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_w7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_w8")
+}],
+"loop": true,
+"name": &"move",
+"speed": 9.0
+}]

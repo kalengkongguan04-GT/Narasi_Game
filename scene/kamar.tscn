@@ -11,7 +11,9 @@
 [ext_resource type="PackedScene" uid="uid://cdq3x67inedkw" path="res://scene/pintu.tscn" id="8_gkpvu"]
 [ext_resource type="Texture2D" uid="uid://b0la8hchiut7o" path="res://assets/room/kamar/Cermin.png" id="8_gy6pt"]
 [ext_resource type="Texture2D" uid="uid://dnkvslek2g5of" path="res://assets/room/kamar/Kasur.PNG" id="11_aksgo"]
-[ext_resource type="Texture2D" uid="uid://dddsyg718o41s" path="res://player/Idle-Sheet.png" id="12_npc"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/risa/risa_frames.tres" id="12_risa"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/ridi/ridi_frames.tres" id="13_ridi"]
+[ext_resource type="SpriteFrames" path="res://assets/sprites/mc/mc_frames.tres" id="14_mc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4wspe"]
 size = Vector2(680, 67)
@@ -158,35 +160,33 @@ shape = SubResource("RectangleShape2D_b1lj4")
 
 [node name="NPCs" type="Node2D" parent="." unique_id=1842910010]
 
-[node name="Risa" type="Sprite2D" parent="NPCs" unique_id=1842910011]
+[node name="Risa" type="AnimatedSprite2D" parent="NPCs" unique_id=1842910011]
 visible = false
-modulate = Color(1, 0.72, 0.85, 1)
 texture_filter = 1
 position = Vector2(1070, 724)
-scale = Vector2(3, 3)
-texture = ExtResource("12_npc")
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 32)
+scale = Vector2(0.8, 0.8)
+sprite_frames = ExtResource("12_risa")
+animation = &"idle"
+autoplay = "idle"
 
-[node name="Ridi" type="Sprite2D" parent="NPCs" unique_id=1842910012]
+[node name="Ridi" type="AnimatedSprite2D" parent="NPCs" unique_id=1842910012]
 visible = false
-modulate = Color(0.65, 0.9, 1, 1)
 texture_filter = 1
-position = Vector2(1015, 737)
-scale = Vector2(2.2, 2.2)
-texture = ExtResource("12_npc")
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 32)
+position = Vector2(1015, 724)
+scale = Vector2(0.8, 0.8)
+sprite_frames = ExtResource("13_ridi")
+animation = &"idle"
+autoplay = "idle"
 
-[node name="MCMasaLalu" type="Sprite2D" parent="NPCs" unique_id=1842910013]
+[node name="MCMasaLalu" type="AnimatedSprite2D" parent="NPCs" unique_id=1842910013]
 visible = false
-modulate = Color(0.7, 0.75, 0.85, 0.92)
+modulate = Color(0.68, 0.72, 0.82, 0.85)
 texture_filter = 1
 position = Vector2(820, 724)
-scale = Vector2(3, 3)
-texture = ExtResource("12_npc")
-region_enabled = true
-region_rect = Rect2(0, 0, 32, 32)
+scale = Vector2(0.8, 0.8)
+sprite_frames = ExtResource("14_mc")
+animation = &"idle"
+autoplay = "idle"
 
 [connection signal="body_entered" from="foto_keluarga/Area2D" to="foto_keluarga" method="_on_area_2d_body_entered"]
 [connection signal="body_exited" from="foto_keluarga/Area2D" to="foto_keluarga" method="_on_area_2d_body_exited"]
